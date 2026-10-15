@@ -1,14 +1,14 @@
 {
-  "fetchedAt": "2026-10-01T13:22:34.036Z",
+  "fetchedAt": "2026-10-15T06:19:09.266Z",
   "login": "vinayreddykalluri",
   "url": "https://github.com/vinayreddykalluri",
-  "publicRepos": 20,
+  "publicRepos": 19,
   "followers": 14,
   "memberSince": "2013-10-21T13:42:24Z",
-  "commits": 255,
-  "commitsLast90": 95,
-  "pullRequests": 16,
-  "lastActiveAt": "2026-09-30T16:42:44.000-04:00",
+  "commits": 256,
+  "commitsLast90": 99,
+  "pullRequests": 17,
+  "lastActiveAt": "2026-10-12T09:24:07.000+05:30",
   "topLanguages": [
     {
       "name": "Java",
@@ -44,6 +44,30 @@
   "recentCommits": [
     {
       "repo": "SDE2-Interview-Handbook",
+      "message": "chore: remove Dependabot",
+      "date": "2026-10-12T09:24:07.000+05:30",
+      "url": "https://github.com/vinayreddykalluri/SDE2-Interview-Handbook/commit/a9885a3c2491ef6becd1c1e764ea42b47305ab08"
+    },
+    {
+      "repo": "vinayreddykalluri",
+      "message": "Keep the Search Console ownership-verification file deployed",
+      "date": "2026-10-05T08:55:12.000+05:30",
+      "url": "https://github.com/vinayreddykalluri/vinayreddykalluri/commit/ca40881ce4346b81bacc0c47e3a5cab656e68fee"
+    },
+    {
+      "repo": "vinayreddykalluri",
+      "message": "Add the Apps page and app-ads.txt for the Play developer profile",
+      "date": "2026-10-05T08:46:44.000+05:30",
+      "url": "https://github.com/vinayreddykalluri/vinayreddykalluri/commit/0c7678aa6544aff4127394692aa1a73e3bfdef91"
+    },
+    {
+      "repo": "vinayreddykalluri",
+      "message": "Quieten the typography; stop the page shouting",
+      "date": "2026-10-01T09:23:27.000-04:00",
+      "url": "https://github.com/vinayreddykalluri/vinayreddykalluri/commit/3d70a31316e1065c6ac6b2e652e37601e05f580f"
+    },
+    {
+      "repo": "SDE2-Interview-Handbook",
       "message": "PDF discoverability, SD-04/SD-05 design books, IR-01 behavioral book, and green book CI (#",
       "date": "2026-09-30T16:42:44.000-04:00",
       "url": "https://github.com/vinayreddykalluri/SDE2-Interview-Handbook/commit/2be884958520ea9814b417bf1a1aaab69a74d84c"
@@ -53,30 +77,6 @@
       "message": "Rebuild and redeploy nightly",
       "date": "2026-09-30T13:22:13.000-04:00",
       "url": "https://github.com/vinayreddykalluri/vinayreddykalluri/commit/288a92f3cf1b3b76cc979b71fe8cb3cda834c32c"
-    },
-    {
-      "repo": "vinayreddykalluri",
-      "message": "Stop live GitHub data from arriving with holes in it",
-      "date": "2026-09-30T13:16:57.000-04:00",
-      "url": "https://github.com/vinayreddykalluri/vinayreddykalluri/commit/ee5162ab90a45e20603c7b71e5f77b7ace89c69e"
-    },
-    {
-      "repo": "vinayreddykalluri",
-      "message": "Make timeline entries navigable",
-      "date": "2026-09-30T13:06:39.000-04:00",
-      "url": "https://github.com/vinayreddykalluri/vinayreddykalluri/commit/c4ba00734c949ff713247ea26eceb4d7727596e8"
-    },
-    {
-      "repo": "vinayreddykalluri",
-      "message": "Feature the merged Spring AI contribution",
-      "date": "2026-09-30T12:58:17.000-04:00",
-      "url": "https://github.com/vinayreddykalluri/vinayreddykalluri/commit/895a1bef8f9a1af944409455be569a38b706d0a5"
-    },
-    {
-      "repo": "vinayreddykalluri",
-      "message": "Rewrite the profile README",
-      "date": "2026-09-09T08:40:50.000-04:00",
-      "url": "https://github.com/vinayreddykalluri/vinayreddykalluri/commit/3cc241bf021213a2b03e4f7cca1279c59746a588"
     }
   ],
   "featured": [
@@ -93,7 +93,7 @@
         "books",
         "data-structures"
       ],
-      "pushedAt": "2026-09-30T20:57:57Z"
+      "pushedAt": "2026-10-12T03:54:07Z"
     },
     {
       "name": "Image-Generation-GANs",

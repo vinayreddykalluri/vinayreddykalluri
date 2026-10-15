@@ -26,5 +26,6 @@
     // Serve the exported `out/404.html` for unmatched paths.
     // Must be explicit on Workers — unlike Pages, it is not inferred.
     "not_found_handling": "404-page"
+
   }
 }

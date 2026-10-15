@@ -53,6 +53,11 @@ interface Env {
 }
 
 const USER = "vinayreddykalluri";
+
+/** Search-console ownership proofs, keyed by the exact URL each one is fetched at. */
+const SITE_VERIFICATION: Record<string, string> = {
+  "/googlecb90e116f6e4c8f8.html": "google-site-verification: googlecb90e116f6e4c8f8.html",
+};
 const TTL_SECONDS = 600; // 10 minutes
 const STALE_KEY = "https://cache.internal/github-last-good";
 
@@ -502,6 +507,34 @@ export default {
         return new Response("Method Not Allowed", { status: 405 });
       }
       return handleGithub(ctx, env, url);
+    }
+
+    /*
+     * Site-ownership verification files.
+     *
+     * These deliberately do not exist in public/. An asset that exists is
+     * served before the Worker ever runs, and `html_handling` answers a literal
+     * .html URL with a 307 to the extensionless path — which a verifier reads
+     * as "the file is not there". `run_worker_first` is meant to cover this and
+     * had no effect on this account, so the reliable arrangement is to leave no
+     * asset at the path at all: the request then reaches the Worker the same
+     * way /api/* does, and is answered with a plain 200.
+     *
+     * To add a verifier, put its path and body here — not in public/.
+     */
+    const verificationBody = SITE_VERIFICATION[url.pathname];
+    if (verificationBody && (request.method === "GET" || request.method === "HEAD")) {
+      // HEAD is answered too: a crawler that probes with HEAD before GET would
+      // otherwise fall through to the asset handler and be told 404.
+      return new Response(
+        request.method === "HEAD" ? null : `${verificationBody}\n`,
+        {
+          headers: {
+            "content-type": "text/html; charset=utf-8",
+            "cache-control": "public, max-age=3600",
+          },
+        },
+      );
     }
 
     // Everything else falls back to the static export, which keeps the

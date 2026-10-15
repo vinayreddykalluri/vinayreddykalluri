@@ -111,45 +111,25 @@ npx wrangler login
 to Cloudflare. A Workers Custom Domain then requires no manual DNS record —
 Cloudflare creates the record and issues the certificate.
 
-### Nightly rebuild
+### Deploys
 
-`.github/workflows/nightly.yml` rebuilds and redeploys at 07:00 UTC daily, and
-can be run by hand from the Actions tab.
+Pushing to `main` deploys the site. Cloudflare Workers Builds is connected to
+this repository and runs `npm run build` then `npx wrangler deploy` on every
+push to the production branch, so what is deployed cannot drift from what is on
+`main`. Nothing needs to be installed or configured locally for this, and no API
+token is stored in the repository — Cloudflare pulls from GitHub through its own
+app authorisation.
 
-The reason is the static export. Every GitHub figure in the HTML — commit
-counts, "last pushed", upstream contribution dates — is fixed at build time.
-The homepage swaps in live data shortly after load, but the first paint still
-shows the snapshot, so without a nightly build that first frame drifts further
-from the truth every day.
+`npm run deploy` still works for deploying from a laptop without pushing.
 
-The workflow needs one repository secret:
+This replaced a nightly GitHub Actions workflow. That workflow needed a
+`CLOUDFLARE_API_TOKEN` repository secret to deploy, which was never added, so it
+failed on all sixteen of its scheduled runs and never deployed anything. In the
+meantime two commits — the Apps page, `app-ads.txt`, and the Search Console
+verification file — sat on `main` undeployed for ten days. Deploying on push
+removes the gap that allowed that, and needs no credential to go stale.
 
-| Secret | What it is |
-| --- | --- |
-| `CLOUDFLARE_API_TOKEN` | Cloudflare API token with permission to edit Workers |
-| `CLOUDFLARE_ACCOUNT_ID` | The account the Worker lives in. Held as a secret only so this public repository carries no account identifiers. |
+The build-time GitHub snapshot in `src/data/github.json` now refreshes on every
+push rather than nightly. Visitors always see live figures regardless: the
+homepage replaces the snapshot with data from `/api/github` shortly after load.
 
-Create the token at **Cloudflare → My Profile → API Tokens → Create Token**,
-using the **Edit Cloudflare Workers** template and scoping it to this account
-and the `vinayreddykalluri.com` zone. Then, so the value never passes through a
-shell history or a chat window:
-
-```bash
-gh secret set CLOUDFLARE_API_TOKEN
-```
-
-`GITHUB_TOKEN` needs no setup — Actions provides it automatically, and
-`scripts/fetch-github.mjs` uses it to lift the anonymous GitHub rate limit.
-
-To check the whole pipeline without deploying anything:
-
-```bash
-gh workflow run "Nightly rebuild" -f dry_run=true
-```
-
-Each run writes a summary showing what the live GitHub API returned, including
-a `degraded` list naming any figure that fell back to the build snapshot.
-
-Two things worth knowing about scheduled Actions: GitHub starts cron jobs on a
-best-effort basis and may run them late, and it disables schedules entirely
-after 60 days with no repository activity.
