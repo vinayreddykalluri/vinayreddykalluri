@@ -139,7 +139,7 @@ export const siteConfig = {
       period: "Jun 2012 - May 2017",
       logo: "/education/vit-logo.png",
       logoAlt: "VIT University logo",
-      details: ["GPA: 9.3/10", "Gold Medalist", "President, Android Club"],
+      details: ["GPA: 9.24/10", "Gold Medalist", "President, Android Club"],
     },
   ],
   workAuthorization: {
