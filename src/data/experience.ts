@@ -41,7 +41,7 @@ export const experiences: ExperienceItem[] = [
         summary:
           "Promoted to Lead I for demonstrating technical leadership across backend initiatives.",
         highlights: [
-          "Lead backend delivery for Elevance Health compensation platforms, owning architecture decisions and the reliability of what ships.",
+          "Lead backend delivery for Elevance Health platforms, owning architecture decisions and the reliability of what ships.",
           "Set direction on event-driven design, failure recovery, and data consistency across the services the team runs.",
           "Mentor engineers on Java, Spring Boot, and Kafka practice, and review the designs that reach production.",
         ],
@@ -57,9 +57,9 @@ export const experiences: ExperienceItem[] = [
         role: "Developer III - Software Engineering",
         period: "Jan 2024 - Aug 2026",
         summary:
-          "Built the Sales Incentive Compensation System for Elevance Health, and the event-driven platform underneath it.",
+          "Built event-driven backend services for Elevance Health, and the recovery and migration work underneath them.",
         highlights: [
-          "Designed and delivered a Sales Incentive Compensation System for Elevance Health using Java, Spring Boot, Apache Kafka, and MySQL, automating incentive workflows and reducing manual processing by 40%.",
+          "Designed and delivered backend services for Elevance Health using Java, Spring Boot, Apache Kafka, and MySQL, automating business workflows and reducing manual processing by 40%.",
           "Architected an event-driven microservices ecosystem with Kafka (pub/sub, consumer groups) enabling near real-time data synchronization across distributed services and high-throughput pipelines.",
           "Increased API performance by 20% through asynchronous processing, Redis caching, and JVM tuning with profiling and GC analysis.",
           "Led a large-scale data migration using parallel processing, SQL optimization, and batch orchestration, cutting end-to-end load time by 75%.",
@@ -91,7 +91,7 @@ export const experiences: ExperienceItem[] = [
           "Modernized enterprise services onto AWS microservices with Kafka streaming, hardened APIs, and infrastructure automation.",
         highlights: [
           "Migrated and standardized 20+ services to Java and Spring Boot microservices on AWS (EC2, RDS, S3), improving scalability and deployment consistency.",
-          "Designed Kafka-based event-driven pipelines for sales and insurance commission processing, optimizing topic and partition strategy, consumer groups, and replay/backfill for high-throughput workloads.",
+          "Designed Kafka-based event-driven pipelines for insurance workloads, optimizing topic and partition strategy, consumer groups, and replay/backfill for high throughput.",
           "Built resilient processing and recovery with idempotency, multi-level retries, and dead-letter handling, improving operational stability and data correctness.",
           "Developed secure, high-volume REST APIs with Spring MVC and Spring Security, adding validation, pagination, and rate limiting for low-latency integrations.",
           "Automated provisioning and releases with AWS CloudFormation and CI/CD (GitHub Actions, Jenkins), and sustained stability under 100K+ concurrent users through load testing and profiling.",

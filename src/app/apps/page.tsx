@@ -47,6 +47,7 @@ export default function AppsPage() {
     <>
       <PageHeader
         title="Android apps"
+        glyph="APK"
         lede="Designed, built and run solo as KVR Dev Labs, from product and code to release engineering and store presence. Published on Google Play."
       />
       <div className="shell pb-12">

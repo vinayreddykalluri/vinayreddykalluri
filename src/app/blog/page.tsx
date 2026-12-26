@@ -36,6 +36,7 @@ export default async function BlogPage() {
       />
       <PageHeader
         title="Writing"
+        glyph="Aa"
         lede="Notes on backend architecture, and lessons a team can apply in production."
       />
       <div className="shell pb-16">

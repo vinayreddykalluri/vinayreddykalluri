@@ -274,6 +274,15 @@
     letter-spacing: -0.06em;
   }
   .story-progress { display: none; }
+  /* Once the records can spell the figure, the typed one is for readers only. */
+  .motion [data-figures] .story-figure {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .motion [data-figures] .title-story { margin-bottom: 1.25rem; }
 
   .motion .story { height: 620svh; }
   .motion .story-stage { position: sticky; top: 0; height: 100svh; }
@@ -309,8 +318,8 @@
     .motion .work-panel { position: sticky; top: 0; }
   }
 
-  .motion .travel { animation: travel 3.2s linear infinite; }
-  .travel { offset-distance: 40%; offset-rotate: 0deg; }
+  .day-hand { transform-origin: 200px 200px; }
+  .motion .day-hand { animation: days 31s steps(31) infinite; }
   .deal { transform: rotate(var(--tilt)); }
   .motion .deal { animation: deal 8s cubic-bezier(0.65, 0, 0.2, 1) infinite; }
 
@@ -411,7 +420,6 @@
   [data-theme="dark"] .icon-moon { display: none; }
 }
 
-@keyframes travel { from { offset-distance: 0%; } to { offset-distance: 100%; } }
 @keyframes deal {
   0%, 18% { transform: rotate(var(--tilt)); z-index: 4; }
   25% { transform: translate(72%, -8%) rotate(16deg); z-index: 4; }
@@ -420,11 +428,13 @@
   51%, 75% { z-index: 2; }
   76%, 100% { transform: rotate(var(--tilt)); z-index: 3; }
 }
+/* 31 steps: one day at a time. */
+@keyframes days { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 @keyframes enter { from { transform: translateY(48px); } }
 @keyframes enter-up { from { transform: translateY(105%); } }
 @keyframes wipe { to { transform: translateY(-101%); visibility: hidden; } }
 
-[data-paused] .travel, [data-paused] .deal { animation-play-state: paused; }
+[data-paused] .deal, [data-paused] .day-hand { animation-play-state: paused; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

@@ -22,6 +22,7 @@ export default function AboutPage() {
     <>
       <PageHeader
         title="About"
+        glyph="VRK"
         lede="I build backend systems that stay reliable under pressure, communicate clearly to stakeholders, and create measurable business outcomes."
       />
 

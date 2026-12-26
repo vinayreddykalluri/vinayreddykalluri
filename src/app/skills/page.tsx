@@ -21,6 +21,7 @@ export default function SkillsPage() {
     <>
       <PageHeader
         title="Skills, ranked by use"
+        glyph={String(stats.total)}
         lede={`${stats.total} technologies checked against my work history: ${stats.proven} were part of a role, and ${stats.deep} carried through three or more.`}
       />
       <SkillsExplorer usage={usage} />

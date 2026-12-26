@@ -14,13 +14,16 @@ export type Chapter = {
 };
 
 const START: FieldState = {
-  order: 0, fail: 0, converge: 0, speed: 0.03, maskX: 0.1, maskY: 1,
+  order: 0, fail: 0, tunnel: 0, speed: 0.04, form: 0, figure: 0,
+  figX: 0.2, figY: 0.3, figW: 0.66, shift: 0.15, maskX: 0.1, maskY: 1,
 };
+const NARROW = { figX: 0, figY: 0.34, figW: 0.86, shift: 0 };
 
 /**
  * The opening. One pinned screen; scrolling moves a single timeline that drives
- * both the record field and the text, so the picture always shows what the
- * words are saying: mess, then lanes, then failure and recovery, then speed.
+ * both the record field and the text. The records spell each figure while the
+ * rest of them act out the words: mess, then lanes, then failure and recovery,
+ * then speed.
  *
  * Without motion the same content is a plain sequence of blocks (see .story in
  * globals.css).
@@ -42,14 +45,15 @@ export function HomeStory({
 
     const context = gsap.context(() => {
       const wide = window.matchMedia("(min-width: 1024px)").matches;
-      // Text sits left on wide screens and at the bottom on narrow ones.
-      const side = wide ? { maskX: 1, maskY: 0 } : { maskX: 0, maskY: 1.4 };
+      // Text sits bottom left on wide screens and at the bottom on narrow ones.
+      const side = wide ? { maskX: 0.8, maskY: 0.5 } : { maskX: 0, maskY: 1.4 };
+      if (!wide) Object.assign(state, NARROW);
       const blocks = gsap.utils.toArray<HTMLElement>("[data-chapter]");
       const looks: Partial<FieldState>[] = [
-        { ...side, order: 0, speed: 0.03 },
-        { order: 1, speed: 0.05 },
-        { fail: 1, speed: 0.05 },
-        { fail: 0.25, converge: 1, speed: 0.3 },
+        { ...side },
+        { order: 1, speed: 0.08 },
+        { fail: 1, speed: 0.08 },
+        { fail: 0.3, tunnel: 1, speed: 0.4 },
       ];
 
       const timeline = gsap.timeline({
@@ -62,6 +66,8 @@ export function HomeStory({
         const at = 0.7 + i * 1.25;
         const parts = block.querySelectorAll("[data-part]");
         timeline.to(state, { ...looks[i], duration: 0.8 }, at - 0.1);
+        // The figure lands together with its words, not after them.
+        timeline.to(state, { ...(i ? { figure: i } : { form: 1 }), duration: 0.6, ease: "none" }, at - 0.25);
         timeline.set(block, { visibility: "visible" }, at);
         timeline.fromTo(
           parts,
@@ -91,7 +97,7 @@ export function HomeStory({
   return (
     <section ref={root} className="story field" data-ground="field">
       <div className="story-stage">
-        <RecordField state={field.current} />
+        <RecordField state={field.current} figures={chapters.map((chapter) => chapter.figure)} />
         <div data-hero className="story-hero shell">
           <h1 className="display-name">
             <StretchText text="Vinay Reddy" />

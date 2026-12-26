@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { MetricText } from "@/components/metric-text";
 import { PageHeader } from "@/components/page-header";
+import github from "@/data/github.json";
 import { projects } from "@/data/projects";
 import { slugify } from "@/lib/format";
 import { pageMetadata } from "@/lib/seo";
@@ -20,6 +21,7 @@ export default function ProjectsPage() {
     <>
       <PageHeader
         title="Work"
+        glyph="</>"
         lede="Each project the same way: what changed, the problem behind it, and the technical decision that got there."
       />
       <div className="shell pb-16">
@@ -64,6 +66,24 @@ export default function ProjectsPage() {
             </p>
           </article>
         ))}
+
+        <section className="border-t border-line py-12 md:py-16" aria-labelledby="code-title">
+          <h2 id="code-title" className="title-section" data-lines>Code on GitHub</h2>
+          <ul className="mt-8 grid border-b border-line md:grid-cols-2 md:gap-x-12">
+            {github.featured.map((repo) => (
+              <li key={repo.url} className="row" data-rise>
+                <div className="py-6">
+                  <h3 className="title-item">
+                    <a href={repo.url} target="_blank" rel="noreferrer" className="row-link [overflow-wrap:anywhere]">
+                      {repo.name.replaceAll("-", " ")}
+                    </a>
+                  </h3>
+                  <p className="mt-2 text-muted">{repo.description}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
 
         <div className="grid gap-px border-t border-line md:grid-cols-2 md:gap-x-12">
           <div className="py-10">

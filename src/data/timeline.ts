@@ -210,7 +210,7 @@ export const timelineEvents: TimelineEvent[] = [
     org: { name: "UST", domain: "ust.com" },
     category: "Career",
     details:
-      "Stepped up to lead backend delivery at UST for Elevance Health compensation platforms.",
+      "Stepped up to lead backend delivery at UST for Elevance Health platforms.",
   },
   {
     year: 2026,

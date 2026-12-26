@@ -20,6 +20,7 @@ export default function CareerPage() {
     <>
       <PageHeader
         title="Career"
+        glyph="2017"
         lede="Backend engineering for healthcare and enterprise platforms since 2017, most recent first."
       />
       <div className="shell">

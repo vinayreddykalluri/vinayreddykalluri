@@ -33,6 +33,7 @@ export default function ContactPage() {
     <>
       <PageHeader
         title="Contact"
+        glyph="@"
         lede="Hiring for backend or platform leadership, or want to work together on distributed systems? Email is the fastest way to reach me."
       />
 

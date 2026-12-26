@@ -22,6 +22,7 @@ export default function TimelinePage() {
     <>
       <PageHeader
         title="Timeline"
+        glyph="2012"
         lede="Career moves, shipped work, awards, publications and study since 2012, newest first."
       />
       <TimelineList events={events} />

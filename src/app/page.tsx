@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { GithubStats } from "@/components/github-stats";
 import { HomeStory } from "@/components/home-story";
+import { Pipeline } from "@/components/pipeline";
 import { MergeGraph } from "@/components/merge-graph";
 import { RoleReel } from "@/components/role-reel";
 import { StackBand } from "@/components/stack-band";
@@ -88,7 +89,24 @@ export default async function HomePage() {
 
       <section id="work" className="-scroll-mt-20" aria-labelledby="work-title">
         <h2 id="work-title" className="sr-only">Selected work</h2>
-        <WorkStack projects={projects.slice(0, 3)} />
+        <WorkStack projects={projects} />
+      </section>
+
+      <section className="field section relative" aria-labelledby="lab-title">
+        <div className="shell grid items-center gap-x-16 gap-y-12 lg:grid-cols-[1fr_1.5fr]">
+          <div>
+            <h2 id="lab-title" className="title-panel" data-lines>Go on, break it</h2>
+            <p className="mt-6 max-w-[38ch] text-lg md:text-xl">
+              A working model of a Kafka consumer group. Stop a consumer and its backlog
+              grows until the group rebalances. Send a bad record and it retries, then
+              gets parked without blocking anyone.
+            </p>
+            <Link href="/blog/designing-reliable-kafka-pipelines" className="btn mt-8">
+              How I design for this
+            </Link>
+          </div>
+          <Pipeline />
+        </div>
       </section>
 
       <section aria-label="Core stack" className="relative bg-background">

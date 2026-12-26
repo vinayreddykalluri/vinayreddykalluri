@@ -96,7 +96,7 @@ export const siteConfig = {
     "Use architecture to reduce long-term operational load.",
   ],
   achievements: [
-    "Automated a sales compensation backend workflow and reduced manual processing effort by 40%.",
+    "Automated a backend workflow and reduced manual processing effort by 40%.",
     "Led a complete data migration with parallel processing and batch orchestration, cutting end-to-end load time by 75%.",
     "Improved API throughput by 20% through asynchronous execution, Redis caching, and JVM tuning.",
     "Received 7 Impact Awards for backend scalability and reliability engineering.",

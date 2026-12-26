@@ -27,47 +27,6 @@ function Filings() {
   );
 }
 
-/** The services named in the project, with events moving between them. */
-function EventFlow() {
-  const paths = [
-    "M74 200C140 200 130 86 200 86S262 86 326 86",
-    "M74 200H326",
-    "M74 200C140 200 130 314 200 314S262 314 326 314",
-  ];
-  const nodes = [
-    { x: 200, y: 86, label: "Spring Boot" },
-    { x: 200, y: 200, label: "Spring Boot" },
-    { x: 200, y: 314, label: "Spring Boot" },
-    { x: 338, y: 86, label: "Redis" },
-    { x: 338, y: 200, label: "MySQL" },
-    { x: 338, y: 314, label: "AWS" },
-  ];
-  return (
-    <svg viewBox="0 0 400 400" className="h-full w-full overflow-visible">
-      {paths.map((d) => (
-        <path key={d} d={d} fill="none" stroke="currentColor" strokeWidth="2" opacity="0.35" />
-      ))}
-      {paths.flatMap((d, lane) =>
-        [0, 1, 2, 3].map((i) => (
-          <rect
-            key={`${lane}-${i}`}
-            className="travel"
-            x="-6" y="-6" width="12" height="12" rx="3"
-            fill={lane === 1 && i === 2 ? "#2039f0" : "currentColor"}
-            style={{ offsetPath: `path("${d}")`, animationDelay: `${-(i * 0.8 + lane * 0.27)}s` }}
-          />
-        )),
-      )}
-      {[{ x: 58, y: 200, label: "Kafka" }, ...nodes].map((node, i) => (
-        <g key={i} transform={`translate(${node.x} ${node.y})`}>
-          <rect x="-50" y="-22" width="100" height="44" rx="8" fill="#0e1222" />
-          <text textAnchor="middle" y="5" fontSize="15" fontWeight="650" fill="#fff">{node.label}</text>
-        </g>
-      ))}
-    </svg>
-  );
-}
-
 /** The app's game modes as a deck that keeps dealing itself. */
 function Deck() {
   const cards = [
@@ -91,10 +50,23 @@ function Deck() {
   );
 }
 
+/** A month of days; the lit one moves on, and each day brings one quote. */
+function DayDial() {
+  return (
+    <svg viewBox="0 0 400 400" className="h-full w-full overflow-visible">
+      {Array.from({ length: 31 }, (_, i) => (
+        <rect key={i} x="193" y="12" width="14" height="46" rx="7" fill="currentColor" opacity="0.22" transform={`rotate(${(i * 360) / 31} 200 200)`} />
+      ))}
+      <rect className="day-hand" x="190" y="4" width="20" height="62" rx="10" fill="#2039f0" />
+      <path d="M112 246V194C112 156 132 134 168 130V156C152 160 146 170 146 184H172V246ZM212 246V194C212 156 232 134 268 130V156C252 160 246 170 246 184H272V246Z" fill="currentColor" />
+    </svg>
+  );
+}
+
 const ART: Record<string, () => React.ReactNode> = {
   "Work Visa Insights": Filings,
-  "Sales Incentive Compensation System": EventFlow,
   "Play Together": Deck,
+  "Keep Motive": DayDial,
 };
 
 export function ProjectArt({ name }: { name: string }) {
@@ -116,6 +88,33 @@ export function ProjectArt({ name }: { name: string }) {
       });
     }, ref);
     return () => context.revert();
+  }, []);
+
+  // The whole illustration leans towards the pointer, anywhere on its panel.
+  useEffect(() => {
+    const art = ref.current;
+    const panel = art?.closest("article");
+    if (!art || !panel || !motionAllowed() || !window.matchMedia("(hover: hover)").matches) return;
+    gsap.set(art, { transformPerspective: 900 });
+    const turnX = gsap.quickTo(art, "rotationX", { duration: 0.8, ease: "power3.out" });
+    const turnY = gsap.quickTo(art, "rotationY", { duration: 0.8, ease: "power3.out" });
+    const onMove = (event: PointerEvent) => {
+      const box = panel.getBoundingClientRect();
+      turnY(((event.clientX - box.left) / box.width - 0.5) * 34);
+      turnX((0.5 - (event.clientY - box.top) / box.height) * 26);
+    };
+    const onLeave = () => {
+      turnX(0);
+      turnY(0);
+    };
+    panel.addEventListener("pointermove", onMove);
+    panel.addEventListener("pointerleave", onLeave);
+    return () => {
+      panel.removeEventListener("pointermove", onMove);
+      panel.removeEventListener("pointerleave", onLeave);
+      gsap.killTweensOf(art);
+      gsap.set(art, { clearProps: "transform" });
+    };
   }, []);
 
   const Art = ART[name];

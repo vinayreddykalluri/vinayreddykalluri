@@ -8,7 +8,7 @@ import type { ProjectItem } from "@/data/projects";
 import { slugify } from "@/lib/format";
 import { gsap, motionAllowed } from "@/lib/motion";
 
-const GROUNDS = ["panel-ink", "panel-signal", "panel-violet"];
+const GROUNDS = ["panel-ink", "panel-violet", "panel-signal"];
 
 /** Full-screen project panels; each slides over the last, which sinks back. */
 export function WorkStack({ projects }: { projects: ProjectItem[] }) {
