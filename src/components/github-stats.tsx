@@ -1,11 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { CountUp } from "@/components/count-up";
-import { Spotlight } from "@/components/spotlight";
+import { contributions } from "@/data/contributions";
 import seed from "@/data/github.json";
+import { formatDate } from "@/lib/format";
 
-type RecentCommit = { repo: string; message: string; date: string; url: string };
 type Featured = {
   name: string; description: string | null; url: string; language: string | null;
   stars: number; forks: number; topics: string[]; pushedAt: string;
@@ -32,7 +31,6 @@ type Live = {
   commits?: number | null;
   commitsLast90?: number;
   lastActiveAt?: string | null;
-  recentCommits?: RecentCommit[];
   featured?: Featured[];
   upstream?: Upstream[];
   pullRequests?: number | null;
@@ -40,9 +38,15 @@ type Live = {
   degraded?: string[];
 };
 
-function relative(iso?: string | null) {
+/**
+ * `now` is null until the component has mounted. The build machine's clock and
+ * the visitor's disagree, so a relative time in the static HTML would not match
+ * on hydration; the calendar date does.
+ */
+function relative(iso: string | null | undefined, now: number | null) {
   if (!iso) return null;
-  const diff = Date.now() - new Date(iso).getTime();
+  if (now === null) return `on ${formatDate(iso.slice(0, 10))}`;
+  const diff = now - new Date(iso).getTime();
   if (Number.isNaN(diff)) return null;
   const mins = Math.round(diff / 60000);
   if (mins < 1) return "just now";
@@ -65,9 +69,11 @@ function relative(iso?: string | null) {
 export function GithubStats() {
   const [live, setLive] = useState<Live | null>(null);
   const [isLive, setIsLive] = useState(false);
+  const [now, setNow] = useState<number | null>(null);
 
   useEffect(() => {
     let cancelled = false;
+    setNow(Date.now());
     fetch("/api/github")
       .then((res) => (res.ok ? res.json() : null))
       .then((data: Live | null) => {
@@ -103,7 +109,7 @@ export function GithubStats() {
   );
 
   const data: Live = { ...seed, ...fresh };
-  const lastActive = relative(data.lastActiveAt);
+  const lastActive = relative(data.lastActiveAt, now);
   const staleFields = live?.degraded?.length ?? 0;
 
   const figures = [
@@ -119,159 +125,84 @@ export function GithubStats() {
     },
   ];
 
+  // Upstream work already has its own feature above this block, so only list
+  // contributions the feature does not cover.
+  const upstream = (data.upstream ?? []).filter(
+    (pr) => !contributions.some((item) => item.repo === pr.repo && item.title === pr.title),
+  );
+
   return (
-    <section className="shell border-t border-[var(--border)] py-16 md:py-24">
-      <div className="flex flex-wrap items-end justify-between gap-6">
-        <div>
-          <span className="kicker">Open source</span>
-          <h2 className="display-lg mt-4 max-w-[16ch]">
-            What I push, in public.
-          </h2>
-          {lastActive ? (
-            <p className="mt-4 inline-flex items-center gap-2.5 text-[color:var(--muted)]">
-              <span
-                className={`inline-block h-2 w-2 rounded-full bg-[color:var(--accent)] ${
-                  isLive ? "animate-pulse" : ""
-                }`}
-                aria-hidden="true"
-              />
-              <span className="data-label">
-                Last pushed {lastActive}
-              </span>
-            </p>
-          ) : null}
-        </div>
+    <div>
+      <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
+        <h3 className="title-item">On GitHub</h3>
         <a
           href={data.url ?? "https://github.com/vinayreddykalluri"}
           target="_blank"
           rel="noreferrer"
-          className="spark-link px-6 py-3 text-sm"
+          className="link"
         >
           @{data.login ?? "vinayreddykalluri"}
         </a>
       </div>
 
-      <div className="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+      <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-6 lg:grid-cols-4">
         {figures.map((f) => (
-          <div
-            key={f.label}
-            className="border-t-2 border-[color:var(--accent)] pt-5"
-          >
-<CountUp value={f.value} className="stat-figure block" />
-            <p className="data-label mt-3 text-[color:var(--faint)]">
-              {f.label}
-            </p>
+          <div key={f.label} className="flex flex-col-reverse justify-end">
+            <dt className="small text-muted">{f.label}</dt>
+            <dd className="text-5xl font-extrabold tracking-tight md:text-7xl tabular-nums">{f.value}</dd>
           </div>
         ))}
-      </div>
+      </dl>
 
-      {data.upstream?.length ? (
-        <div className="mt-14">
-          <p className="data-label text-[color:var(--faint)]">
-            Upstream contributions
-          </p>
-          <ul className="mt-5 flex flex-col">
-            {data.upstream.map((pr) => (
-              <li key={pr.url} className="border-t border-[var(--border)]">
-                <a
-                  href={pr.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 py-5 transition-colors hover:text-[color:var(--accent-strong)]"
-                >
-                  <span className="font-mono text-sm text-[color:var(--accent-strong)]">
-                    {pr.repo}
-                  </span>
-                  <span className="flex-1 text-[1.05rem] leading-snug">
-                    {pr.title}
-                  </span>
-                  {/*
-                    Report whether the work landed, not the PR state. A project
-                    that rebases contributions in leaves the PR "closed" with
-                    merged=false even though the commit is upstream, and
-                    "closed" on a portfolio reads as rejected.
-                  */}
-                  <span className="data-label text-[color:var(--faint)]">
-                    {pr.landed
-                      ? `merged · ${relative(pr.landedAt ?? pr.createdAt)}`
-                      : `${pr.state} · opened ${relative(pr.createdAt)}`}
-                  </span>
+      {upstream.length ? (
+        <ul className="mt-8">
+          {upstream.map((pr) => (
+            <li key={pr.url} className="row">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-4">
+                <a href={pr.url} target="_blank" rel="noreferrer" className="row-link font-semibold">
+                  {pr.title}
                 </a>
-              </li>
-            ))}
-          </ul>
-        </div>
+                {/*
+                  Report whether the work landed, not the PR state. A project
+                  that rebases contributions in leaves the PR "closed" with
+                  merged=false even though the commit is upstream, and
+                  "closed" on a portfolio reads as rejected.
+                */}
+                <span className="small text-muted">
+                  {pr.repo},{" "}
+                  {pr.landed
+                    ? `merged ${relative(pr.landedAt ?? pr.createdAt, now)}`
+                    : `${pr.state}, opened ${relative(pr.createdAt, now)}`}
+                </span>
+              </div>
+            </li>
+          ))}
+        </ul>
       ) : null}
 
       {data.featured?.length ? (
-        <div className="mt-14">
-          <p className="data-label text-[color:var(--faint)]">
-            Open-source projects
-          </p>
-          <Spotlight className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {data.featured.map((repo) => (
-              <a
-                key={repo.url}
-                href={repo.url}
-                target="_blank"
-                rel="noreferrer"
-                className="spot flex flex-col gap-3 border border-[var(--border)] bg-[color:var(--surface)] p-6"
-              >
-                <div className="flex items-baseline justify-between gap-3">
-                  <span className="font-mono text-sm font-semibold text-[color:var(--accent-strong)]">
-                    {repo.name}
-                  </span>
-                  {repo.stars > 0 ? (
-                    <span className="data-label text-[color:var(--faint)]">
-                      ★ {repo.stars}
-                    </span>
-                  ) : null}
-                </div>
-                <p className="text-[0.95rem] leading-relaxed text-[color:var(--muted)]">
-                  {repo.description}
-                </p>
-                <div className="signal-track mt-auto pt-2">
-                  {repo.language ? (
-                    <span className="signal-pill">{repo.language}</span>
-                  ) : null}
-                  {repo.topics.slice(0, 3).map((topic) => (
-                    <span key={topic} className="signal-pill">
-                      {topic}
-                    </span>
-                  ))}
-                </div>
-              </a>
-            ))}
-          </Spotlight>
-        </div>
-      ) : null}
-
-      {data.recentCommits?.length ? (
-        <div className="mt-14">
-          <p className="data-label text-[color:var(--faint)]">Latest commits</p>
-          <ul className="mt-5 grid gap-px bg-[color:var(--border)] sm:grid-cols-2 lg:grid-cols-3">
-            {data.recentCommits.slice(0, 6).map((commit) => (
-              <li key={commit.url}>
+        <ul className="mt-8 grid border-b border-line md:grid-cols-2 md:gap-x-10">
+          {data.featured.slice(0, 6).map((repo) => (
+            <li key={repo.url} className="row">
+              <div className="py-5">
                 <a
-                  href={commit.url}
+                  href={repo.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex h-full flex-col justify-between gap-3 bg-[color:var(--background)] p-5 transition-colors hover:bg-[color:var(--surface)]"
+                  className="row-link break-words font-semibold"
                 >
-                  <p className="text-[0.95rem] leading-snug">
-                    {commit.message}
-                  </p>
-                  <p className="data-label text-[color:var(--faint)]">
-                    <span className="text-[color:var(--accent-strong)]">
-                      {commit.repo}
-                    </span>{" "}
-                    · {relative(commit.date)}
-                  </p>
+                  {repo.name}
                 </a>
-              </li>
-            ))}
-          </ul>
-        </div>
+                <p className="small mt-1 text-muted">{repo.description}</p>
+                <p className="small mt-1.5 text-faint">
+                  {[repo.language, repo.stars > 0 ? `${repo.stars} ${repo.stars === 1 ? "star" : "stars"}` : null]
+                    .filter(Boolean)
+                    .join(", ")}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ul>
       ) : null}
 
       {/*
@@ -279,15 +210,16 @@ export function GithubStats() {
         quietly fell back to the last build is the kind of small lie that makes
         every other number on the page unverifiable.
       */}
-      <p className="data-label mt-8 text-[color:var(--faint)]">
+      <p className="small mt-4 text-faint">
+        {lastActive ? `Last pushed ${lastActive}. ` : ""}
         {isLive && staleFields === 0
-          ? "Live from the GitHub API, cached 10 minutes at the edge"
+          ? "Live from the GitHub API, cached for 10 minutes."
           : isLive
-            ? `Live from the GitHub API · ${staleFields} ${
+            ? `Live from the GitHub API, with ${staleFields} ${
                 staleFields === 1 ? "figure" : "figures"
-              } from the last build`
-            : "From the last build"}
+              } from the last build.`
+            : "Figures from the last site build."}
       </p>
-    </section>
+    </div>
   );
 }

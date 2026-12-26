@@ -17,7 +17,7 @@
 
 Eight years of designing high-throughput microservices, resilient API design with timeouts, retries and idempotency, and cloud-native delivery. I care most about systems that stay predictable under production pressure, and about making the reasoning behind them explainable to engineers and stakeholders alike.
 
-- **Now** — Lead I, Software Engineering at UST. Compensation platforms for Elevance Health.
+- **Now** — Lead I, Software Engineering at UST. Backend platforms for Elevance Health.
 - **Open to** — remote, hybrid, or onsite roles in the U.S. H-1B, open to transfer.
 - **Interested in** — distributed systems, platform reliability, and backend modernization.
 
@@ -29,7 +29,7 @@ Eight years of designing high-throughput microservices, resilient API design wit
 | **1M+ / day** | Events processed by event-driven healthcare services |
 | **99.9%** | Data consistency held with idempotency, sequencing, and dead-letter handling |
 | **+20%** | API throughput, through async execution, Redis caching, and JVM tuning |
-| **−40%** | Manual effort in sales incentive compensation workflows |
+| **−40%** | Manual effort in backend business workflows |
 | **20+** | Services migrated and standardized onto Spring Boot on AWS |
 
 ## Experience
@@ -83,8 +83,8 @@ Merged into `main` and the `2.0.x` maintenance branch on 29 Sep 2026, committed 
 | Project | Stack |
 | --- | --- |
 | **[Work Visa Insights](https://workvisainsights.com)** — turns USCIS, H-1B and PERM filings into employer sponsorship trends | Java, Spring Boot, PostgreSQL, ETL |
-| **Sales Incentive Compensation System** — event-driven commission processing for Elevance Health | Spring Boot, Kafka, MySQL, Redis |
-| **[Play Together](https://play.google.com/store/apps/dev?id=5669286937377429055)** — relationship games app on Google Play | Flutter, Dart, Firebase |
+| **[Play Together](https://play.google.com/store/apps/details?id=com.flutter_match.flames_match)** — relationship games app on Google Play | Flutter, Dart, Firebase |
+| **[Keep Motive](https://play.google.com/store/apps/details?id=com.keep_motive.keep_motive)** — one motivational quote a day, on Google Play | Flutter |
 
 ## Education
 

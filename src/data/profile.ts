@@ -1,13 +1,16 @@
-export const navLinks = [
-  { label: "Home", href: "/" },
-  { label: "About", href: "/about" },
-  { label: "Career", href: "/career" },
-  { label: "Skills", href: "/skills" },
-  { label: "Projects", href: "/projects" },
-  { label: "Apps", href: "/apps" },
-  { label: "Blog", href: "/blog" },
-  { label: "Timeline", href: "/timeline" },
-  { label: "Contact", href: "/contact" },
+/** What a hiring reader looks for, in the order they tend to look for it. */
+export const primaryNav = [
+  { label: "Work", href: "/projects", hint: "Projects and outcomes" },
+  { label: "Career", href: "/career", hint: "Roles since 2017" },
+  { label: "Skills", href: "/skills", hint: "Ranked by use" },
+  { label: "Writing", href: "/blog", hint: "Engineering notes" },
+  { label: "About", href: "/about", hint: "Background, education" },
+] as const;
+
+/** Reachable from the menu, the footer and the pages they belong to. */
+export const secondaryNav = [
+  { label: "Apps", href: "/apps", hint: "On Google Play" },
+  { label: "Timeline", href: "/timeline", hint: "2012 to now" },
 ] as const;
 
 export const siteConfig = {
@@ -93,7 +96,7 @@ export const siteConfig = {
     "Use architecture to reduce long-term operational load.",
   ],
   achievements: [
-    "Automated a sales compensation backend workflow and reduced manual processing effort by 40%.",
+    "Automated a backend workflow and reduced manual processing effort by 40%.",
     "Led a complete data migration with parallel processing and batch orchestration, cutting end-to-end load time by 75%.",
     "Improved API throughput by 20% through asynchronous execution, Redis caching, and JVM tuning.",
     "Received 7 Impact Awards for backend scalability and reliability engineering.",
@@ -136,7 +139,7 @@ export const siteConfig = {
       period: "Jun 2012 - May 2017",
       logo: "/education/vit-logo.png",
       logoAlt: "VIT University logo",
-      details: ["GPA: 9.3/10", "Gold Medalist", "President, Android Club"],
+      details: ["GPA: 9.24/10", "Gold Medalist", "President, Android Club"],
     },
   ],
   workAuthorization: {

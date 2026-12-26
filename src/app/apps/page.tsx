@@ -1,7 +1,5 @@
-import Link from "next/link";
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/page-header";
-import { Reveal } from "@/components/Reveal";
 import { pageMetadata } from "@/lib/seo";
 
 export const dynamic = "force-static";
@@ -46,84 +44,48 @@ const apps = [
 
 export default function AppsPage() {
   return (
-    <div className="shell py-14 md:py-20">
+    <>
       <PageHeader
-        kicker="KVR Dev Labs"
-        title="Apps, shipped end to end."
-        lede="Consumer Android apps designed, built and operated solo under the KVR Dev Labs banner — product, code, release engineering and store presence. Published on Google Play."
-        aside={
-          <Link href="/contact" className="cta-primary px-6 py-3 text-sm">
-            Get in touch
-          </Link>
-        }
+        title="Android apps"
+        glyph="APK"
+        lede="Designed, built and run solo as KVR Dev Labs, from product and code to release engineering and store presence. Published on Google Play."
       />
-
-      <div className="flex flex-col">
-        {apps.map((app, index) => (
-          <Reveal key={app.name}>
-            <article className="grid scroll-mt-28 gap-8 border-b border-[var(--border)] py-12 md:grid-cols-[auto_1fr] md:gap-12">
-              <p className="stat-figure text-[color:var(--border)] md:w-28">
-                {String(index + 1).padStart(2, "0")}
-              </p>
-
-              <div>
-                <span className="kicker">Google Play</span>
-                <h2 className="mt-3 text-3xl md:text-4xl">{app.name}</h2>
-                <p className="mt-3 text-lg text-[color:var(--muted)]">
-                  {app.tagline}
-                </p>
-
-                <p className="measure mt-6 leading-relaxed text-[color:var(--muted)]">
-                  {app.description}
-                </p>
-
-                <dl className="mt-8 grid gap-4 sm:grid-cols-3">
-                  {app.facts.map(([label, value]) => (
-                    <div key={label}>
-                      <dt className="data-label text-[color:var(--faint)]">
-                        {label}
-                      </dt>
-                      <dd className="mt-1 text-sm leading-relaxed">{value}</dd>
-                    </div>
-                  ))}
-                </dl>
-
-                <div className="mt-8 flex flex-wrap items-center gap-4">
-                  <a
-                    href={app.playUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="cta-primary px-6 py-3 text-sm"
-                  >
-                    Get it on Google Play
+      <div className="shell pb-12">
+        {apps.map((app) => (
+          <article key={app.name} data-rise className="grid gap-x-12 gap-y-8 border-t border-line py-12 md:grid-cols-[1.5fr_1fr] md:py-16">
+            <div>
+              <h2 className="title-section" data-lines>{app.name}</h2>
+              <p className="mt-3 text-lg font-medium">{app.tagline}</p>
+              <p className="measure mt-4 text-muted">{app.description}</p>
+              <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+                <a href={app.playUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+                  Get it on Google Play
+                </a>
+                {app.privacyUrl ? (
+                  <a href={app.privacyUrl} target="_blank" rel="noopener noreferrer" className="link">
+                    Privacy policy
                   </a>
-                  {app.privacyUrl ? (
-                    <a
-                      href={app.privacyUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-sm text-[color:var(--muted)] underline-offset-4 hover:text-[color:var(--foreground)] hover:underline"
-                    >
-                      Privacy policy
-                    </a>
-                  ) : null}
-                </div>
+                ) : null}
               </div>
-            </article>
-          </Reveal>
+            </div>
+            <dl className="self-start">
+              {app.facts.map(([label, value]) => (
+                <div key={label} className="border-t border-line py-3.5 first:border-t-0 first:pt-0">
+                  <dt className="small text-muted">{label}</dt>
+                  <dd className="font-medium">{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </article>
         ))}
+        <p className="border-t border-line pt-8 text-muted">
+          Need help with an app? Write to{" "}
+          <a href="mailto:kalluri.vinayreddy@gmail.com" className="link [overflow-wrap:anywhere]">
+            kalluri.vinayreddy@gmail.com
+          </a>
+          . Replies usually land within a day.
+        </p>
       </div>
-
-      <p className="mt-10 text-sm leading-relaxed text-[color:var(--faint)]">
-        Support for any KVR Dev Labs app:{" "}
-        <a
-          href="mailto:kalluri.vinayreddy@gmail.com"
-          className="underline-offset-4 hover:underline"
-        >
-          kalluri.vinayreddy@gmail.com
-        </a>
-        . Replies usually land within a day.
-      </p>
-    </div>
+    </>
   );
 }

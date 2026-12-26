@@ -1,32 +1,25 @@
-/**
- * One page header for every route, so type scale, spacing and the rule under
- * the title stay identical across the site rather than drifting per page.
- */
+import { RecordField } from "@/components/record-field";
+
+/** Every inner page opens on the record field, assembled into its own glyph. */
 export function PageHeader({
-  kicker,
   title,
   lede,
-  aside,
+  glyph,
 }: {
-  kicker: string;
   title: string;
   lede?: string;
-  aside?: React.ReactNode;
+  /** Short decorative text the records assemble into. */
+  glyph?: string;
 }) {
   return (
-    <header className="border-b border-[var(--border)] pb-10 md:pb-14">
-      <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-6">
-        <div>
-          <span className="kicker">{kicker}</span>
-          <h1 className="display-lg mt-4 max-w-[20ch]">{title}</h1>
-        </div>
-        {aside ? <div className="shrink-0">{aside}</div> : null}
+    <header className="field relative mb-14 overflow-hidden md:mb-20" data-ground="field">
+      <RecordField glyph={glyph} />
+      <div className="shell relative flex min-h-[34rem] flex-col justify-end pb-12 pt-32 md:min-h-[38rem] md:pb-16">
+        <h1 className="title-page max-w-[14ch] lg:max-w-[8ch] overflow-hidden pb-[0.1em]">
+          <span className="enter-up block">{title}</span>
+        </h1>
+        {lede ? <p className="enter mt-5 max-w-[46ch] text-lg md:text-xl">{lede}</p> : null}
       </div>
-      {lede ? (
-        <p className="measure mt-6 text-lg leading-relaxed text-[color:var(--muted)]">
-          {lede}
-        </p>
-      ) : null}
     </header>
   );
 }

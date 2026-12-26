@@ -10,8 +10,8 @@ export default function manifest(): MetadataRoute.Manifest {
       "Senior Java Backend Engineer portfolio focused on scalable microservices and distributed systems.",
     start_url: "/",
     display: "standalone",
-    background_color: "#e9ebe6",
-    theme_color: "#b4472c",
+    background_color: "#ffffff",
+    theme_color: "#2039f0",
     icons: [
       {
         src: "/favicon.ico",

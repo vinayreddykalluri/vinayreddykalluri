@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
+import { CopyEmail } from "@/components/copy-email";
 import { PageHeader } from "@/components/page-header";
-import { Reveal } from "@/components/Reveal";
 import { siteConfig } from "@/data/profile";
 import { pageMetadata } from "@/lib/seo";
 
@@ -14,104 +14,73 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default function ContactPage() {
+  const { contact, workAuthorization, location } = siteConfig;
+
   const channels = [
-    {
-      label: "Email",
-      value: siteConfig.contact.email,
-      href: `mailto:${siteConfig.contact.email}`,
-    },
-    {
-      label: "Phone",
-      value: siteConfig.contact.phone,
-      href: `tel:${siteConfig.contact.phone.replace(/[^+\d]/g, "")}`,
-    },
-    {
-      label: "LinkedIn",
-      value: "in/vinayreddykalluri",
-      href: siteConfig.contact.linkedin,
-      external: true,
-    },
-    {
-      label: "GitHub",
-      value: "@vinayreddykalluri",
-      href: siteConfig.contact.github,
-      external: true,
-    },
-    {
-      label: "Writing",
-      value: "vinayreddykalluri.medium.com",
-      href: siteConfig.contact.medium,
-      external: true,
-    },
-    {
-      label: "Based in",
-      value: siteConfig.location,
-    },
+    { label: "Phone", value: contact.phone, href: `tel:${contact.phone.replace(/[^+\d]/g, "")}` },
+    { label: "LinkedIn", value: "in/vinayreddykalluri", href: contact.linkedin, external: true },
+    { label: "GitHub", value: "@vinayreddykalluri", href: contact.github, external: true },
+    { label: "Medium", value: "vinayreddykalluri", href: contact.medium, external: true },
+  ];
+  const facts = [
+    ["Open to", workAuthorization.availability],
+    ["Work status", workAuthorization.visa],
+    ["Based in", location],
+    ["Focus", "Distributed systems, platform reliability, backend modernization"],
   ];
 
   return (
-    <div className="shell py-14 md:py-20">
+    <>
       <PageHeader
-        kicker="Contact"
-        title="Open to high-impact backend work."
-        lede="If you are hiring for platform or backend leadership, or want to collaborate on distributed systems work, the fastest route is email."
+        title="Contact"
+        glyph="@"
+        lede="Hiring for backend or platform leadership, or want to work together on distributed systems? Email is the fastest way to reach me."
       />
 
-      <Reveal>
-        <section className="mt-12 grid gap-px bg-[color:var(--border)] sm:grid-cols-2 lg:grid-cols-3">
-          {channels.map((channel) => {
-            const inner = (
-              <>
-                <p className="data-label text-[color:var(--faint)]">
-                  {channel.label}
-                </p>
-                <p className="mt-3 break-words font-sans text-lg font-semibold">
-                  {channel.value}
-                </p>
-              </>
-            );
-
-            return channel.href ? (
-              <a
-                key={channel.label}
-                href={channel.href}
-                {...(channel.external
-                  ? { target: "_blank", rel: "noreferrer" }
-                  : {})}
-                className="bg-[color:var(--background)] p-7 transition-colors hover:bg-[color:var(--accent-soft)]"
-              >
-                {inner}
-              </a>
-            ) : (
-              <div
-                key={channel.label}
-                className="bg-[color:var(--background)] p-7"
-              >
-                {inner}
-              </div>
-            );
-          })}
-        </section>
-      </Reveal>
-
-      <Reveal>
-        <section className="band-accent mt-16 p-9 md:p-14">
-          <span className="kicker">Availability</span>
-          <h2 className="display-lg mt-4 max-w-[20ch]">
-            Remote, hybrid, or onsite in the U.S.
-          </h2>
-          <p className="band-dim measure mt-5 text-lg">
-            {siteConfig.workAuthorization.visa}. Focused on distributed systems,
-            platform reliability, and backend modernization.
-          </p>
+      <section className="signal -mt-14 md:-mt-20">
+        <div className="shell flex flex-wrap items-center justify-between gap-x-10 gap-y-6 py-10 md:py-14">
           <a
-            href={`mailto:${siteConfig.contact.email}`}
-            className="cta-primary mt-8 px-7 py-3 text-sm"
+            href={`mailto:${contact.email}`}
+            className="min-w-0 text-[clamp(1.125rem,4.6vw,2.5rem)] font-bold leading-tight tracking-tight underline decoration-black/35 decoration-2 underline-offset-8 [overflow-wrap:anywhere] hover:decoration-current"
           >
-            Start a conversation
+            {contact.email}
           </a>
+          <CopyEmail email={contact.email} />
+        </div>
+      </section>
+
+      <div className="shell grid gap-x-16 gap-y-12 py-14 md:grid-cols-2 md:py-20">
+        <section>
+          <h2 className="title-item mb-4">Other ways to reach me</h2>
+          <ul className="border-b border-line">
+            {channels.map((channel) => (
+              <li key={channel.label} className="row">
+                <div className="grid grid-cols-[6rem_1fr] gap-4 py-4">
+                  <span className="text-muted">{channel.label}</span>
+                  <a
+                    href={channel.href}
+                    {...(channel.external ? { target: "_blank", rel: "noreferrer" } : {})}
+                    className="row-link min-w-0 font-semibold [overflow-wrap:anywhere]"
+                  >
+                    {channel.value}
+                  </a>
+                </div>
+              </li>
+            ))}
+          </ul>
         </section>
-      </Reveal>
-    </div>
+        <section>
+          <h2 className="title-item mb-4">Good to know</h2>
+          <dl className="border-b border-line">
+            {facts.map(([label, value]) => (
+              <div key={label} className="grid grid-cols-[6rem_1fr] gap-4 border-t border-line py-4">
+                <dt className="text-muted">{label}</dt>
+                <dd className="font-semibold">{value}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      </div>
+    </>
   );
 }

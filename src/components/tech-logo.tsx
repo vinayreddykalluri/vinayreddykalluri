@@ -35,15 +35,14 @@ export function TechLogo({
 
   return (
     <span
-      className="flex shrink-0 items-center justify-center border border-[var(--border)] bg-[color:var(--surface-strong)] text-[color:var(--foreground)]"
+      className="flex shrink-0 items-center justify-center text-foreground"
       style={{ width: size, height: size }}
     >
       <svg
-        role="img"
-        aria-label={`${entry.title} logo`}
+        aria-hidden="true"
         viewBox="0 0 24 24"
-        width={size * 0.56}
-        height={size * 0.56}
+        width={size}
+        height={size}
         fill="currentColor"
       >
         <path d={entry.path} />

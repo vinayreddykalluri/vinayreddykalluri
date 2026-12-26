@@ -1,8 +1,8 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { PageHeader } from "@/components/page-header";
-import { Reveal } from "@/components/Reveal";
+import { CareerChart } from "@/components/career-chart";
 import { ExperienceCard } from "@/components/experience-card";
+import { PageHeader } from "@/components/page-header";
 import { experiences } from "@/data/experience";
 import { pageMetadata } from "@/lib/seo";
 
@@ -17,32 +17,25 @@ export const metadata: Metadata = pageMetadata({
 
 export default function CareerPage() {
   return (
-    <div className="shell py-14 md:py-20">
+    <>
       <PageHeader
-        kicker="Career"
-        title="Experience framed by impact, scale, and reliability."
-        lede="Architectural ownership, distributed systems performance, and production reliability outcomes — in the order they happened."
+        title="Career"
+        glyph="2017"
+        lede="Backend engineering for healthcare and enterprise platforms since 2017, most recent first."
       />
-
-      <section>
-        {experiences.map((experience, index) => (
-          <Reveal key={`${experience.company}-${experience.tenure}`}>
-            <ExperienceCard experience={experience} index={index} />
-          </Reveal>
-        ))}
-      </section>
-
-      <section className="flex flex-wrap items-center justify-between gap-6 pt-14">
-        <div>
-          <p className="kicker">Skills</p>
-          <h2 className="display-lg mt-3 max-w-[20ch]">
-            The stack behind all of it.
-          </h2>
+      <div className="shell">
+        <CareerChart experiences={experiences} />
+        <div className="mt-14">
+          {experiences.map((experience) => (
+            <ExperienceCard key={experience.company} experience={experience} />
+          ))}
         </div>
-        <Link href="/skills" className="cta-primary px-7 py-3 text-sm">
-          Browse the full stack
-        </Link>
-      </section>
-    </div>
+        <p className="border-t border-line py-12">
+          See also <Link href="/skills" className="link">skills by role</Link>,{" "}
+          <Link href="/about#education" className="link">education</Link> and the{" "}
+          <Link href="/timeline" className="link">full timeline</Link>.
+        </p>
+      </div>
+    </>
   );
 }

@@ -26,18 +26,6 @@ export const projects: ProjectItem[] = [
     hrefLabel: "workvisainsights.com",
   },
   {
-    name: "Sales Incentive Compensation System",
-    type: "Platform",
-    period: "2024 - Present",
-    problem:
-      "Commission workflows at Elevance Health were manual, error-prone, and difficult to reconcile across distributed systems.",
-    solution:
-      "Designed an event-driven backend on Java, Spring Boot, Kafka, and MySQL with orchestration, idempotency, sequencing, multi-level retries, and dead-letter handling.",
-    stack: ["Java", "Spring Boot", "Kafka", "MySQL", "Redis", "AWS"],
-    impact:
-      "Reduced manual processing by 40%, held data consistency above 99.9%, raised API throughput by 20%, and cut migration load time by 75%.",
-  },
-  {
     name: "Play Together",
     type: "Mobile App",
     period: "2024 - 2026",
@@ -48,7 +36,21 @@ export const projects: ProjectItem[] = [
     stack: ["Flutter", "Dart", "Firebase", "Google Play"],
     impact:
       "Published on Google Play with full ownership of the delivery lifecycle: testing, release management, and ongoing updates. Previously released as Flames Match.",
-    href: "https://play.google.com/store/apps/dev?id=5669286937377429055",
+    href: "https://play.google.com/store/apps/details?id=com.flutter_match.flames_match",
+    hrefLabel: "View on Google Play",
+  },
+  {
+    name: "Keep Motive",
+    type: "Mobile App",
+    period: "2024",
+    problem:
+      "A daily quote should take seconds, not arrive wrapped in feeds, streaks of guilt, and noise.",
+    solution:
+      "Built a small, focused Flutter app that does one thing: deliver a single motivational quote each day.",
+    stack: ["Flutter", "Google Play"],
+    impact:
+      "One quote, every day, published on Google Play. Opened in seconds and closed feeling slightly better.",
+    href: "https://play.google.com/store/apps/details?id=com.keep_motive.keep_motive",
     hrefLabel: "View on Google Play",
   },
 ];
