@@ -1,32 +1,18 @@
-/**
- * One page header for every route, so type scale, spacing and the rule under
- * the title stay identical across the site rather than drifting per page.
- */
+/** One header for every inner page, so the title always starts in one place. */
 export function PageHeader({
-  kicker,
   title,
   lede,
-  aside,
+  children,
 }: {
-  kicker: string;
   title: string;
   lede?: string;
-  aside?: React.ReactNode;
+  children?: React.ReactNode;
 }) {
   return (
-    <header className="border-b border-[var(--border)] pb-10 md:pb-14">
-      <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-6">
-        <div>
-          <span className="kicker">{kicker}</span>
-          <h1 className="display-lg mt-4 max-w-[20ch]">{title}</h1>
-        </div>
-        {aside ? <div className="shrink-0">{aside}</div> : null}
-      </div>
-      {lede ? (
-        <p className="measure mt-6 text-lg leading-relaxed text-[color:var(--muted)]">
-          {lede}
-        </p>
-      ) : null}
+    <header className="shell pb-10 pt-12 md:pb-14 md:pt-20">
+      <h1 className="title-page max-w-[22ch]">{title}</h1>
+      {lede ? <p className="measure mt-5 text-lg text-muted md:text-xl">{lede}</p> : null}
+      {children ? <div className="mt-7">{children}</div> : null}
     </header>
   );
 }

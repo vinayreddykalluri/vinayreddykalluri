@@ -17,39 +17,13 @@ export default function SkillsPage() {
   const usage = buildSkillUsage();
   const stats = usageStats(usage);
 
-  const figures = [
-    { value: String(stats.total), label: "Technologies" },
-    { value: String(stats.proven), label: "Shipped in production" },
-    { value: String(stats.deep), label: "Used in 3+ roles" },
-    {
-      value: stats.earliest ? String(stats.earliest) : "—",
-      label: "Earliest in the stack",
-    },
-  ];
-
   return (
-    <div className="shell py-14 md:py-20">
+    <>
       <PageHeader
-        kicker="Skills"
-        title="Ranked by what shipped, not by what fits on a page."
-        lede="Cross-referenced against the roles that actually used it. The core stack carried through three or more roles; everything below that is listed honestly rather than padded out to look equivalent."
+        title="Skills, ranked by use"
+        lede={`${stats.total} technologies checked against my work history: ${stats.proven} were part of a role, and ${stats.deep} carried through three or more.`}
       />
-
-      <section className="grid gap-x-8 gap-y-10 border-b border-[var(--border)] py-12 sm:grid-cols-2 lg:grid-cols-4">
-        {figures.map((figure) => (
-          <div
-            key={figure.label}
-            className="border-t-2 border-[color:var(--accent)] pt-5"
-          >
-            <p className="stat-figure">{figure.value}</p>
-            <p className="data-label mt-3 text-[color:var(--faint)]">
-              {figure.label}
-            </p>
-          </div>
-        ))}
-      </section>
-
       <SkillsExplorer usage={usage} />
-    </div>
+    </>
   );
 }

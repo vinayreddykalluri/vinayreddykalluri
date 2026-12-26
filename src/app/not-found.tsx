@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { primaryNav } from "@/data/profile";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
@@ -11,21 +12,21 @@ export const metadata: Metadata = pageMetadata({
 
 export default function NotFound() {
   return (
-    <main className="mx-auto flex min-h-screen max-w-3xl flex-col items-start justify-center gap-5 px-6">
-      <p className="kicker">
-        404
+    <div className="shell py-20 md:py-28">
+      <h1 className="title-page">This page does not exist</h1>
+      <p className="measure mt-5 text-lg text-muted">
+        The link may be old or mistyped. One of these is probably what you were after.
       </p>
-      <h1 className="text-4xl font-semibold">Page not found</h1>
-      <p className="max-w-xl text-[color:var(--muted)]">
-        The page you requested does not exist. Use the link below to return to
-        the homepage.
-      </p>
-      <Link
-        href="/"
-        className="rounded-full bg-[color:var(--accent)] px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-[color:var(--accent-strong)]"
-      >
-        Back to home
-      </Link>
-    </main>
+      <ul className="mt-8 max-w-xl border-b border-line">
+        {[{ label: "Home", href: "/", hint: "Start here" }, ...primaryNav].map((item) => (
+          <li key={item.href} className="row">
+            <div className="flex justify-between gap-4 py-4">
+              <Link href={item.href} className="row-link font-semibold">{item.label}</Link>
+              <span className="text-muted">{item.hint}</span>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }

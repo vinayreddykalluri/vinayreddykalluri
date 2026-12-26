@@ -1,13 +1,16 @@
-export const navLinks = [
-  { label: "Home", href: "/" },
-  { label: "About", href: "/about" },
-  { label: "Career", href: "/career" },
-  { label: "Skills", href: "/skills" },
-  { label: "Projects", href: "/projects" },
-  { label: "Apps", href: "/apps" },
-  { label: "Blog", href: "/blog" },
-  { label: "Timeline", href: "/timeline" },
-  { label: "Contact", href: "/contact" },
+/** What a hiring reader looks for, in the order they tend to look for it. */
+export const primaryNav = [
+  { label: "Work", href: "/projects", hint: "Projects and outcomes" },
+  { label: "Career", href: "/career", hint: "Roles since 2017" },
+  { label: "Skills", href: "/skills", hint: "Ranked by use" },
+  { label: "Writing", href: "/blog", hint: "Engineering notes" },
+  { label: "About", href: "/about", hint: "Background, education" },
+] as const;
+
+/** Reachable from the menu, the footer and the pages they belong to. */
+export const secondaryNav = [
+  { label: "Apps", href: "/apps", hint: "On Google Play" },
+  { label: "Timeline", href: "/timeline", hint: "2012 to now" },
 ] as const;
 
 export const siteConfig = {

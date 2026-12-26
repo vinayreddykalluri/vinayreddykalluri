@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getAllPostSlugs, getPostBySlug } from "@/lib/blog";
+import { getAllPosts, getAllPostSlugs, getPostBySlug } from "@/lib/blog";
 import { formatDate } from "@/lib/format";
 import { pageMetadata } from "@/lib/seo";
 import { getBlogPostingJsonLd } from "@/lib/structured-data";
@@ -46,44 +46,43 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     tags: post.tags ?? [],
   });
 
+  const others = (await getAllPosts()).filter((item) => item.slug !== slug).slice(0, 2);
+
   return (
-    <article className="surface-panel mx-auto max-w-3xl space-y-7 p-7 md:p-11">
+    <div className="shell py-10 md:py-16">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(postJsonLd) }}
       />
-      <div className="space-y-3">
-        <p className="data-label text-[color:var(--muted)]">
-          {formatDate(post.date)}
-        </p>
-        <h1 className="text-3xl font-semibold tracking-tight md:text-4xl">
-          {post.title}
-        </h1>
-        <p className="text-base text-[color:var(--muted)]">
-          {post.description}
-        </p>
-        {post.tags && post.tags.length > 0 ? (
-          <ul className="flex flex-wrap gap-2">
-            {post.tags.map((tag) => (
-              <li
-                key={tag}
-                className="soft-chip rounded-[3px] px-3 py-1 text-xs"
-              >
-                {tag}
-              </li>
-            ))}
-          </ul>
+      <div className="mx-auto max-w-[44rem]">
+        <article>
+          <Link href="/blog" className="link inline-flex min-h-11 items-center">All writing</Link>
+          <h1 className="title-page mt-4">{post.title}</h1>
+          <p className="mt-5 text-xl text-muted">{post.description}</p>
+          <p className="small mt-5 border-b border-line pb-8 text-muted">
+            {formatDate(post.date)}
+            {post.tags?.length ? `, on ${post.tags.join(", ")}` : ""}
+          </p>
+          <div className="pt-4 text-lg leading-relaxed">{post.content}</div>
+        </article>
+        {others.length ? (
+          <nav aria-label="More writing" className="mt-16">
+            <h2 className="title-item mb-4">Read next</h2>
+            <ul className="border-b border-line">
+              {others.map((item) => (
+                <li key={item.slug} className="row">
+                  <div className="py-5">
+                    <Link href={`/blog/${item.slug}`} className="row-link text-lg font-semibold">
+                      {item.title}
+                    </Link>
+                    <p className="mt-1 text-muted">{item.description}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </nav>
         ) : null}
       </div>
-
-      <div className="mdx-content">{post.content}</div>
-
-      <Link
-        href="/blog"
-        className="inline-flex rounded-full border border-[var(--border)] bg-[color:var(--surface-strong)] px-4 py-2 text-sm font-semibold transition hover:border-[color:var(--accent)] hover:text-[color:var(--accent)]"
-      >
-        Back to Blog
-      </Link>
-    </article>
+    </div>
   );
 }

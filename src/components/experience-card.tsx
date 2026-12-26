@@ -1,132 +1,61 @@
 import { CompanyLogo } from "@/components/company-logo";
+import { MetricText } from "@/components/metric-text";
 import type { ExperienceItem } from "@/data/experience";
 import { slugify } from "@/lib/format";
 
 /**
- * One company as a spec-sheet block: identity and total tenure in a fixed left
- * rail, every position held there stacked on the right. Multiple positions
- * render as a connected track so a promotion reads as progression rather than
- * two unrelated jobs.
+ * One company: who and when stays pinned on the left while the detail scrolls,
+ * so a reader deep in the bullets never loses track of which job they are in.
  */
-export function ExperienceCard({
-  experience,
-  index,
-}: {
-  experience: ExperienceItem;
-  index?: number;
-}) {
-  const multiple = experience.positions.length > 1;
-
+export function ExperienceCard({ experience }: { experience: ExperienceItem }) {
   return (
     <article
       id={slugify(experience.company)}
-      className="grid scroll-mt-28 gap-8 border-b border-[var(--border)] py-12 md:grid-cols-[minmax(0,16rem)_1fr] md:gap-12"
+      className="grid gap-x-12 gap-y-8 border-t border-line py-12 md:grid-cols-[17rem_1fr] md:py-16"
     >
-      {/* company rail */}
       <div>
-        {index != null ? (
-          <p className="stat-figure mb-5 text-[color:var(--border)] md:text-[2.5rem]">
-            {String(index + 1).padStart(2, "0")}
-          </p>
-        ) : null}
-
-        <CompanyLogo
-          domain={experience.domain}
-          name={experience.company}
-          size={52}
-        />
-
-        <p className="mt-4 font-sans text-lg font-bold leading-tight">
-          {experience.company}
-        </p>
-        {experience.formerly ? (
-          <p className="data-label mt-1 text-[color:var(--faint)]">
-            Formerly {experience.formerly}
-          </p>
-        ) : null}
-
-        <p className="data-label mt-4 text-[color:var(--accent-strong)]">
-          {experience.tenure}
-        </p>
-        <p className="data-label mt-1.5 text-[color:var(--faint)]">
-          {experience.location}
-        </p>
-        {experience.employmentType ? (
-          <p className="data-label mt-1.5 text-[color:var(--faint)]">
-            {experience.employmentType}
-          </p>
-        ) : null}
-
-        {multiple ? (
-          <p className="data-label mt-4 text-[color:var(--faint)]">
-            {experience.positions.length} positions
-          </p>
-        ) : null}
+        <div className="flex items-start gap-4 md:sticky md:top-24 md:block">
+          <CompanyLogo domain={experience.domain} name={experience.company} size={52} />
+          <div className="md:mt-4">
+            <h2 className="title-item">{experience.company}</h2>
+            {experience.formerly ? (
+              <p className="small mt-1 text-muted">Formerly {experience.formerly}</p>
+            ) : null}
+            <p className="small mt-2 font-semibold">{experience.tenure}</p>
+            <p className="small text-muted">{experience.location}</p>
+            {experience.employmentType ? (
+              <p className="small text-muted">{experience.employmentType}</p>
+            ) : null}
+          </div>
+        </div>
       </div>
 
-      {/* positions held at this company */}
-      <div className={multiple ? "flex flex-col gap-10" : ""}>
-        {experience.positions.map((position, i) => (
-          <section
-            key={position.role}
-            className={
-              multiple
-                ? "relative pl-7 before:absolute before:left-[4px] before:top-4 before:bottom-[-2.5rem] before:w-px before:bg-[color:var(--border)] last:before:hidden"
-                : ""
-            }
-          >
-            {multiple ? (
-              <span
-                className={`absolute left-0 top-2.5 h-[9px] w-[9px] ${
-                  i === 0
-                    ? "bg-[color:var(--accent)]"
-                    : "border border-[color:var(--border)] bg-[color:var(--background)]"
-                }`}
-                aria-hidden="true"
-              />
-            ) : null}
-
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-              <h3 className="text-2xl md:text-3xl">{position.role}</h3>
+      <div className="flex flex-col gap-12">
+        {experience.positions.map((position) => (
+          <section key={position.role}>
+            <h3 className="title-section">{position.role}</h3>
+            <p className="small mt-2 text-muted">
+              {position.period}
               {position.current ? (
-                <span className="border border-[color:var(--accent)] bg-[color:var(--accent-soft)] px-2.5 py-1 data-label text-[color:var(--accent-strong)]">
-                  Current
+                <span className="ml-3 rounded bg-[color:var(--accent-soft)] px-2 py-0.5 font-semibold text-accent">
+                  Current role
                 </span>
               ) : null}
-            </div>
-
-            <p className="data-label mt-2.5 text-[color:var(--faint)]">
-              {position.period}
             </p>
-
             {position.summary ? (
-              <p className="measure-wide mt-4 leading-relaxed text-[color:var(--muted)]">
-                {position.summary}
-              </p>
+              <p className="measure mt-4 text-lg font-medium">{position.summary}</p>
             ) : null}
-
-            <ul className="mt-6 flex flex-col gap-3.5">
+            <ul className="mt-5 flex list-disc flex-col gap-2.5 pl-5 text-muted marker:text-accent">
               {position.highlights.map((highlight) => (
-                <li
-                  key={highlight}
-                  className="relative max-w-[80ch] pl-6 leading-relaxed"
-                >
-                  <span
-                    className="absolute left-0 top-[0.62em] h-px w-3 bg-[color:var(--accent)]"
-                    aria-hidden="true"
-                  />
-                  {highlight}
+                <li key={highlight} className="max-w-[72ch] pl-1">
+                  <MetricText>{highlight}</MetricText>
                 </li>
               ))}
             </ul>
-
-            <div className="signal-track mt-6">
-              {position.stack.map((tech) => (
-                <span key={tech} className="signal-pill">
-                  {tech}
-                </span>
-              ))}
-            </div>
+            <p className="small mt-5 max-w-[72ch] text-muted">
+              <span className="font-semibold text-foreground">Stack: </span>
+              {position.stack.join(", ")}
+            </p>
           </section>
         ))}
       </div>

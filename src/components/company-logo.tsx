@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 /**
  * Company mark, resolved through the Worker's /api/logo proxy.
@@ -22,6 +22,14 @@ export function CompanyLogo({
   size?: number;
 }) {
   const [failed, setFailed] = useState(false);
+  const imgRef = useRef<HTMLImageElement | null>(null);
+
+  // An image can fail before hydration attaches onError, in which case the
+  // event is never seen and the browser's broken-image icon stays on screen.
+  useEffect(() => {
+    const img = imgRef.current;
+    if (img?.complete && img.naturalWidth === 0) setFailed(true);
+  }, []);
 
   const monogram = name
     .replace(/\(.*?\)/g, "")
@@ -33,7 +41,7 @@ export function CompanyLogo({
     .toUpperCase();
 
   const box =
-    "flex shrink-0 items-center justify-center border border-[var(--border)] bg-[color:var(--surface-strong)]";
+    "flex shrink-0 items-center justify-center overflow-hidden rounded-lg border border-line bg-white";
 
   if (!domain || failed) {
     return (
@@ -42,7 +50,7 @@ export function CompanyLogo({
         style={{ width: size, height: size }}
         aria-hidden="true"
       >
-        <span className="font-mono text-xs font-semibold tracking-[0.06em] text-[color:var(--faint)]">
+        <span className="text-sm font-bold text-[#142d9f]">
           {monogram}
         </span>
       </div>
@@ -53,6 +61,7 @@ export function CompanyLogo({
     <div className={box} style={{ width: size, height: size }}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
+        ref={imgRef}
         src={`/api/logo?d=${encodeURIComponent(domain)}&s=${size * 2}`}
         alt={`${name} logo`}
         width={size}

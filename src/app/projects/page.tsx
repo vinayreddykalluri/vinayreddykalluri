@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { MetricText } from "@/components/metric-text";
 import { PageHeader } from "@/components/page-header";
-import { Reveal } from "@/components/Reveal";
 import { projects } from "@/data/projects";
 import { slugify } from "@/lib/format";
 import { pageMetadata } from "@/lib/seo";
@@ -17,89 +17,71 @@ export const metadata: Metadata = pageMetadata({
 
 export default function ProjectsPage() {
   return (
-    <div className="shell py-14 md:py-20">
+    <>
       <PageHeader
-        kicker="Projects"
-        title="Case studies, from architecture to outcome."
-        lede="Each project is structured the same way: the problem as it actually presented, the technical decision taken, and what measurably changed afterwards."
-        aside={
-          <Link href="/contact" className="cta-primary px-6 py-3 text-sm">
-            Work together
-          </Link>
-        }
+        title="Work"
+        lede="Each project the same way: what changed, the problem behind it, and the technical decision that got there."
       />
-
-      <div className="flex flex-col">
-        {projects.map((project, index) => (
-          <Reveal key={project.name}>
-            <article
-              id={slugify(project.name)}
-              className="grid scroll-mt-28 gap-8 border-b border-[var(--border)] py-12 md:grid-cols-[auto_1fr] md:gap-12"
-            >
-              <p className="stat-figure text-[color:var(--border)] md:w-28">
-                {String(index + 1).padStart(2, "0")}
-              </p>
-
-              <div className="grid gap-8 lg:grid-cols-[1.1fr_1fr] lg:gap-12">
-                <div>
-                  <div className="flex flex-wrap items-center gap-3">
-                    <span className="kicker">{project.type}</span>
-                    <span className="data-label text-[color:var(--faint)]">
-                      {project.period}
-                    </span>
-                  </div>
-
-                  <h2 className="mt-3 text-3xl md:text-4xl">{project.name}</h2>
-
-                  <div className="mt-6">
-                    <p className="data-label text-[color:var(--faint)]">
-                      Problem
-                    </p>
-                    <p className="mt-2 leading-relaxed text-[color:var(--muted)]">
-                      {project.problem}
-                    </p>
-                  </div>
-
-                  <div className="mt-5">
-                    <p className="data-label text-[color:var(--faint)]">
-                      Approach
-                    </p>
-                    <p className="mt-2 leading-relaxed text-[color:var(--muted)]">
-                      {project.solution}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="lg:border-l lg:border-[var(--border)] lg:pl-12">
-                  <p className="data-label text-[color:var(--faint)]">Impact</p>
-                  <p className="mt-3 text-lg leading-relaxed">
-                    {project.impact}
-                  </p>
-
-                  <div className="signal-track mt-7">
-                    {project.stack.map((tech) => (
-                      <span key={tech} className="signal-pill">
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-
-                  {project.href ? (
-                    <a
-                      href={project.href}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="spark-link mt-7 px-5 py-2.5 text-sm"
-                    >
-                      {project.hrefLabel ?? "Visit"} &rarr;
-                    </a>
-                  ) : null}
-                </div>
+      <div className="shell pb-16">
+        {projects.map((project) => (
+          <article
+            key={project.name}
+            id={slugify(project.name)}
+            className="border-t border-line py-12 md:py-16"
+          >
+            <div className="flex flex-wrap items-start justify-between gap-x-10 gap-y-4">
+              <div>
+                <h2 className="title-section">{project.name}</h2>
+                <p className="small mt-2 text-muted">
+                  {project.type}, {project.period}
+                </p>
               </div>
-            </article>
-          </Reveal>
+              {project.href ? (
+                <a href={project.href} target="_blank" rel="noreferrer" className="btn">
+                  {project.hrefLabel ?? "Visit"}
+                  <span aria-hidden="true">&#8599;</span>
+                </a>
+              ) : null}
+            </div>
+
+            <p className="mt-6 max-w-[52ch] text-xl font-medium leading-snug md:text-2xl md:leading-snug">
+              <MetricText>{project.impact}</MetricText>
+            </p>
+
+            <div className="mt-8 grid gap-x-12 gap-y-6 md:grid-cols-2">
+              <div>
+                <h3 className="text-base">Problem</h3>
+                <p className="mt-2 max-w-[60ch] text-muted">{project.problem}</p>
+              </div>
+              <div>
+                <h3 className="text-base">Approach</h3>
+                <p className="mt-2 max-w-[60ch] text-muted">{project.solution}</p>
+              </div>
+            </div>
+            <p className="small mt-6 text-muted">
+              <span className="font-semibold text-foreground">Stack: </span>
+              {project.stack.join(", ")}
+            </p>
+          </article>
         ))}
+
+        <div className="grid gap-px border-t border-line md:grid-cols-2 md:gap-x-12">
+          <div className="py-10">
+            <h2 className="title-item">Android apps</h2>
+            <p className="mt-2 text-muted">
+              Built and run solo as KVR Dev Labs, published on Google Play.
+            </p>
+            <Link href="/apps" className="link mt-3 inline-block">See the apps</Link>
+          </div>
+          <div className="pb-10 md:pt-10">
+            <h2 className="title-item">Open source</h2>
+            <p className="mt-2 text-muted">
+              A fix merged into Spring AI, plus public handbooks and projects.
+            </p>
+            <Link href="/#open-source" className="link mt-3 inline-block">See open source</Link>
+          </div>
+        </div>
       </div>
-    </div>
+    </>
   );
 }

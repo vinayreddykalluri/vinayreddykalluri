@@ -1,19 +1,11 @@
 import { TechLogo } from "@/components/tech-logo";
-import { Spotlight } from "@/components/spotlight";
+import { experiences } from "@/data/experience";
 import type { SkillUsage } from "@/lib/skill-usage";
 
 /**
- * Skills tiered by evidence rather than listed flat.
- *
- * Fifty equal tiles assert nothing and cost fifty logo requests. Ranking by
- * how many roles actually used a technology gives the page a point of view:
- * a handful of things carried through every role, a second tier that shipped,
- * and everything else named honestly as familiarity rather than dressed up to
- * look equivalent.
- *
- * Only the top two tiers request a logo, which cuts image requests on this
- * page by roughly two thirds. No filter UI either — the ranking does the job
- * the filters were doing, so this is a server component with no client JS.
+ * Skills tiered by evidence rather than listed flat: the core stack as a grid
+ * of technology against employer, then what shipped in one or two roles, then
+ * the rest named plainly as familiarity.
  */
 export function SkillsExplorer({ usage }: { usage: SkillUsage[] }) {
   const core = usage
@@ -21,119 +13,107 @@ export function SkillsExplorer({ usage }: { usage: SkillUsage[] }) {
     .sort(
       (a, b) => b.roleCount - a.roleCount || (a.since ?? 0) - (b.since ?? 0),
     );
-
   const shipped = usage
     .filter((item) => item.roleCount > 0 && item.roleCount < 3)
     .sort((a, b) => b.roleCount - a.roleCount);
-
   const toolbox = usage.filter((item) => item.roleCount === 0);
 
-  return (
-    <div>
-      {/* ---------- core stack ---------- */}
-      <section className="border-b border-[var(--border)] py-14">
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <div>
-            <p className="kicker">Core stack</p>
-            <h2 className="display-lg mt-4 max-w-[18ch]">
-              What carried through every role.
-            </h2>
-          </div>
-          <p className="measure text-[color:var(--muted)]">
-            Used in three or more roles. The tools the work actually rests on,
-            not everything ever touched.
-          </p>
-        </div>
+  // Oldest first, so a filled row reads left to right as continued use.
+  const companies = experiences.map((item) => item.company).reverse();
+  const short = (name: string) => (name.startsWith("University") ? "UMKC" : name);
 
-        <Spotlight className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {core.map((item) => (
-            <article
-              key={item.skill.name}
-              className="spot flex flex-col gap-4 border border-[var(--border)] bg-[color:var(--surface)] p-6"
-            >
-              <TechLogo
-                icon={item.skill.icon}
-                domain={item.skill.domain}
-                name={item.skill.name}
-                size={44}
-              />
-              <div>
-                <p className="font-sans text-lg font-bold leading-snug">
-                  {item.skill.name}
-                </p>
-                <p className="data-label mt-2 text-[color:var(--accent-strong)]">
-                  {item.roleCount} roles
-                  {item.since ? ` · since ${item.since}` : ""}
-                </p>
-              </div>
-              {/*
-                Company names rather than repeated logo tiles: the same five
-                marks recurring on every core tile was visual noise and dozens
-                of extra image elements, and the names read faster anyway.
-              */}
-              <p className="mt-auto pt-1 data-label text-[color:var(--faint)]">
-                {item.companies.map((company) => company.name).join(" · ")}
-              </p>
-            </article>
-          ))}
-        </Spotlight>
+  return (
+    <>
+      <section className="shell pb-16">
+        <h2 className="title-section">Core stack</h2>
+        <p className="measure mt-3 text-muted">
+          Used in three or more roles. A filled cell means the technology was part of the work there.
+        </p>
+        <table className="mt-8 w-full table-fixed border-collapse text-left">
+          <thead className="small text-muted max-md:sr-only">
+            <tr>
+              <th scope="col" className="w-[36%] pb-3 font-normal">Technology</th>
+              {companies.map((name) => (
+                <th key={name} scope="col" className="pb-3 font-normal">{short(name)}</th>
+              ))}
+              <th scope="col" className="w-[18%] pb-3 text-right font-normal">Use</th>
+            </tr>
+          </thead>
+          <tbody>
+            {core.map((item) => {
+              const used = new Set(item.companies.map((company) => company.name));
+              return (
+                <tr
+                  key={item.skill.name}
+                  className="border-t border-line max-md:grid max-md:grid-cols-5 max-md:gap-x-1 max-md:gap-y-2 max-md:py-4"
+                >
+                  <th scope="row" className="font-semibold max-md:col-span-3 md:py-3">
+                    <span className="flex items-center gap-3">
+                      {item.skill.icon ? (
+                        <TechLogo icon={item.skill.icon} name={item.skill.name} size={22} />
+                      ) : (
+                        <span className="w-[22px] shrink-0" />
+                      )}
+                      {item.skill.name}
+                    </span>
+                  </th>
+                  {companies.map((name) => (
+                    <td key={name} className="max-md:order-last md:pr-1">
+                      <span
+                        className={`block h-2 rounded-sm md:h-7 ${used.has(name) ? "bg-accent" : "bg-surface"}`}
+                      />
+                      <span className="mt-1 block text-[0.8125rem] leading-tight text-muted md:hidden" aria-hidden="true">
+                        {used.has(name) ? short(name) : ""}
+                      </span>
+                      <span className="sr-only">{used.has(name) ? "Used" : "Not used"}</span>
+                    </td>
+                  ))}
+                  <td className="small text-right text-muted max-md:col-span-2">
+                    {item.roleCount} roles{item.since ? `, since ${item.since}` : ""}
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
       </section>
 
-      {/* ---------- also shipped ---------- */}
       {shipped.length ? (
-        <section className="border-b border-[var(--border)] py-14">
-          <p className="kicker">Also shipped</p>
-          <h2 className="display-lg mt-4 max-w-[18ch]">
-            Production, if not everywhere.
-          </h2>
-
-          <Spotlight className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <section className="border-t border-line"><div className="shell py-16">
+          <h2 className="title-section">Also shipped</h2>
+          <p className="measure mt-3 text-muted">Used in production, in one or two roles.</p>
+          <ul className="mt-8 grid gap-x-10 border-b border-line sm:grid-cols-2 lg:grid-cols-3">
             {shipped.map((item) => (
-              <article
-                key={item.skill.name}
-                className="spot flex items-center gap-3 border border-[var(--border)] bg-[color:var(--surface)] p-4"
-              >
-                <TechLogo
-                  icon={item.skill.icon}
-                  domain={item.skill.domain}
-                  name={item.skill.name}
-                  size={32}
-                />
-                <div className="min-w-0">
-                  <p className="truncate font-sans text-[0.95rem] font-semibold">
-                    {item.skill.name}
-                  </p>
-                  <p className="data-label mt-1 text-[color:var(--faint)]">
-                    {item.roleCount} role{item.roleCount === 1 ? "" : "s"}
-                    {item.since ? ` · ${item.since}` : ""}
+              <li key={item.skill.name} className="flex items-center gap-3 border-t border-line py-3.5">
+                {item.skill.icon ? (
+                  <TechLogo icon={item.skill.icon} name={item.skill.name} size={22} />
+                ) : (
+                  <span className="w-[22px] shrink-0" />
+                )}
+                <div>
+                  <p className="font-semibold leading-snug">{item.skill.name}</p>
+                  <p className="small text-muted">
+                    {item.companies.map((company) => short(company.name)).join(", ")}
+                    {item.since ? `, since ${item.since}` : ""}
                   </p>
                 </div>
-              </article>
-            ))}
-          </Spotlight>
-        </section>
-      ) : null}
-
-      {/* ---------- toolbox ---------- */}
-      {toolbox.length ? (
-        <section className="py-14">
-          <p className="kicker">Toolbox</p>
-          <h2 className="display-lg mt-4 max-w-[22ch]">
-            Familiar, and used where it fits.
-          </h2>
-          <p className="measure mt-5 text-[color:var(--muted)]">
-            Named plainly rather than dressed up to look like the core stack.
-          </p>
-
-          <ul className="signal-track mt-8">
-            {toolbox.map((item) => (
-              <li key={item.skill.name} className="signal-pill">
-                {item.skill.name}
               </li>
             ))}
           </ul>
-        </section>
+        </div></section>
       ) : null}
-    </div>
+
+      {toolbox.length ? (
+        <section className="border-t border-line"><div className="shell py-16">
+          <h2 className="title-section">Familiar with</h2>
+          <p className="measure mt-3 text-muted">
+            Used where it fits, but not part of a listed role.
+          </p>
+          <p className="mt-6 max-w-[78ch] text-lg leading-loose">
+            {toolbox.map((item) => item.skill.name).join(", ")}
+          </p>
+        </div></section>
+      ) : null}
+    </>
   );
 }
