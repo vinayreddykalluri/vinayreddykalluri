@@ -321,6 +321,10 @@
   .day-hand { transform-origin: 200px 200px; }
   .motion .day-hand { animation: days 31s steps(31) infinite; }
   .deal { transform: rotate(var(--tilt)); }
+  .orbit { transform-origin: 200px 200px; }
+  .motion .orbit { animation: orbit 5s cubic-bezier(0.3, 0, 0.2, 1) infinite; }
+  .motion .recall { animation: recall 5s ease-in-out infinite; }
+  .motion .hop { animation: hop 4.8s linear infinite; }
   .motion .deal { animation: deal 8s cubic-bezier(0.65, 0, 0.2, 1) infinite; }
 
   .merge-label { font-size: 42px; font-weight: 650; }
@@ -346,6 +350,48 @@
   @media (min-width: 1024px) {
     .role-item[data-active] .title-role { color: var(--accent); translate: 0.5rem 0; }
   }
+
+  /* ---------- certificates ---------- */
+
+  /* Same violet in both themes, so the certificates always have their ground. */
+  .credential-ground { background: #d9deff; color: #0e1222; --accent: #2039f0; --accent-ink: #fff; --accent-strong: #1526b0; }
+  .shelf-item { border-top: 2px solid #0e1222; padding-block: 1.75rem; }
+
+  .credential {
+    position: relative;
+    display: flex;
+    height: 100%;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 1.75rem;
+    padding: clamp(1.5rem, 3vw, 2.75rem);
+    color: #fff;
+  }
+  .credential::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at var(--shine-x, 50%) var(--shine-y, 0%), rgba(255, 255, 255, 0.2), transparent 45%);
+    opacity: 0;
+    transition: opacity 400ms ease;
+    pointer-events: none;
+  }
+  .credential:hover::after { opacity: 1; }
+  .credential-field { background: #2039f0; --engrave: #ffd43b; }
+  .credential-ink { background: #0e1222; --engrave: #8fa0ff; }
+  .credential .btn-primary, .credential .btn-primary:hover { background: #fff; border-color: #fff; color: #0e1222; }
+  .credential :focus-visible { outline-color: #ffd43b; }
+  .credential-rosette {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: min(76%, 24rem);
+    translate: 24% -26%;
+    fill: none;
+    stroke: var(--engrave);
+    stroke-width: 1.4;
+  }
+  .motion .credential-rosette { animation: rosette 90s linear infinite; }
 
   /* ---------- stack ---------- */
 
@@ -420,6 +466,26 @@
   [data-theme="dark"] .icon-moon { display: none; }
 }
 
+/* Four landings, each one step up, along the arcs drawn behind the ball. */
+@keyframes hop {
+  0% { transform: translate(-300px, 180px); animation-timing-function: cubic-bezier(0.3, 0, 0.6, 1); }
+  30% { transform: translate(-200px, 120px); }
+  60% { transform: translate(-100px, 60px); }
+  88%, 100% { transform: none; }
+}
+@keyframes rosette { to { rotate: 1turn; } }
+/* A query rippling outwards, then the saves it reached lighting up. */
+@keyframes orbit {
+  0% { transform: scale(0.12); opacity: 0; }
+  15% { opacity: 1; }
+  55%, 80% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(1); opacity: 0; }
+}
+@keyframes recall {
+  0%, 35% { opacity: 0; }
+  55%, 85% { opacity: 1; }
+  100% { opacity: 0; }
+}
 @keyframes deal {
   0%, 18% { transform: rotate(var(--tilt)); z-index: 4; }
   25% { transform: translate(72%, -8%) rotate(16deg); z-index: 4; }

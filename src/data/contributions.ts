@@ -14,6 +14,8 @@ export type Contribution = {
   deletions: number;
   maintainer: string;
   summary: string;
+  /** The maintainer's own words on the pull request. */
+  thanks: { quote: string; url: string };
 };
 
 /**
@@ -44,5 +46,9 @@ export const contributions: Contribution[] = [
     maintainer: "Soby Chacko",
     summary:
       "Fixed a resource leak in the PDF document readers — the underlying stream was left open after parsing. Landed with tests, on both the development line and the 2.0.x maintenance branch.",
+    thanks: {
+      quote: "Merged to 2.0.x and main. Thanks for the PR!",
+      url: "https://github.com/spring-projects/spring-ai/pull/6927",
+    },
   },
 ];

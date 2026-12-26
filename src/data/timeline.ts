@@ -35,6 +35,16 @@ export const timelineEvents: TimelineEvent[] = [
   },
   {
     year: 2015,
+    date: "2015-03-21",
+    title: "Organized Android Amaze '15",
+    link: { href: "/about#recognition", label: "Honors" },
+    category: "Award",
+    org: { name: "VIT University", domain: "vit.ac.in" },
+    details:
+      "A 24-hour app-building event with 1,400 people on site and 3,400 online, recorded on an Asia Book of Records certificate.",
+  },
+  {
+    year: 2015,
     date: "2015-07-01",
     title: "Led the Android Student Club as President",
     link: { href: "/about#education", label: "Education detail" },
@@ -45,13 +55,13 @@ export const timelineEvents: TimelineEvent[] = [
   },
   {
     year: 2016,
-    date: "2016-04-01",
-    title: "Best Project Based Learning Award",
+    date: "2016-12-01",
+    title: "Second place, Project Based Learning Award",
     link: { href: "/about#recognition", label: "Honors" },
     category: "Award",
     org: { name: "VIT University", domain: "vit.ac.in" },
     details:
-      "Awarded for a dietary management system that analysed a user's health status and generated individual diet recommendations.",
+      "Awarded in M.S. Software Engineering for the Fall 2016-17 semester.",
   },
   {
     year: 2017,
@@ -62,16 +72,6 @@ export const timelineEvents: TimelineEvent[] = [
     org: { name: "VIT University", domain: "vit.ac.in" },
     details:
       "Finished first in the class with a 9.24/10 GPA, honoured with the Gold Medal for academic excellence across the full five-year programme.",
-  },
-  {
-    year: 2017,
-    date: "2017-05-15",
-    title: "Best Project Award from Cognizant",
-    link: { href: "/about#recognition", label: "Honors" },
-    category: "Award",
-    org: { name: "Cognizant", domain: "cognizant.com" },
-    details:
-      "Recognised for the real-time drowsiness detection system built as the final-year project, before joining the company that September.",
   },
   {
     year: 2017,
@@ -94,7 +94,7 @@ export const timelineEvents: TimelineEvent[] = [
   },
   {
     year: 2019,
-    date: "2019-12-01",
+    date: "2019-11-25",
     title: "Joined Legato Health Technologies",
     link: { href: "/career#carelon", label: "Role detail" },
     org: { name: "Carelon", domain: "carelon.com" },
@@ -138,7 +138,7 @@ export const timelineEvents: TimelineEvent[] = [
     org: { name: "UMKC", domain: "umkc.edu" },
     category: "Learning",
     details:
-      "Completed graduate degree at UMKC with Hack-A-Roo recognition and research assistantship.",
+      "Completed graduate degree at UMKC with a research assistantship and 5th prize at the Hack-A-Roo hackathon.",
   },
   {
     year: 2024,
@@ -159,16 +159,6 @@ export const timelineEvents: TimelineEvent[] = [
     category: "Project",
     details:
       "Cut end-to-end migration load time by 75% through parallel processing, SQL optimization, and batch orchestration.",
-  },
-  {
-    year: 2025,
-    date: "2025-02-20",
-    title: "Recognized with Multiple Impact Awards",
-    link: { href: "/career#ust", label: "Role detail" },
-    org: { name: "UST", domain: "ust.com" },
-    category: "Award",
-    details:
-      "Received 7 Impact Awards for scalability, reliability, and backend performance engineering outcomes.",
   },
   {
     year: 2025,
@@ -204,13 +194,13 @@ export const timelineEvents: TimelineEvent[] = [
   },
   {
     year: 2026,
-    date: "2026-08-01",
+    date: "2026-09-01",
     title: "Promoted to Lead I - Software Engineering",
     link: { href: "/career#ust", label: "Role detail" },
     org: { name: "UST", domain: "ust.com" },
     category: "Career",
     details:
-      "Stepped up to lead backend delivery at UST for Elevance Health platforms.",
+      "Stepped up to lead a team of four on backend delivery at UST for Elevance Health platforms.",
   },
   {
     year: 2026,
@@ -220,5 +210,33 @@ export const timelineEvents: TimelineEvent[] = [
     category: "Learning",
     details:
       "Committed to sharing backend architecture and engineering strategy insights publicly.",
+  },
+  {
+    year: 2026,
+    date: "2026-09-09",
+    title: "Claude Certified Associate, Foundations",
+    link: {
+      href: "https://www.credly.com/badges/ca5cb793-4bf6-4849-87f2-2bf0ab6d3566",
+      label: "Credly badge",
+      external: true,
+    },
+    category: "Learning",
+    org: { name: "Anthropic", domain: "anthropic.com" },
+    details:
+      "Passed Anthropic's proctored exam on model selection, output evaluation, prompt engineering and responsible use.",
+  },
+  {
+    year: 2026,
+    date: "2026-12-03",
+    title: "Claude Certified Developer, Foundations",
+    link: {
+      href: "https://www.credly.com/badges/ee5b5142-81f5-49cb-88be-ce3060626b66",
+      label: "Credly badge",
+      external: true,
+    },
+    category: "Learning",
+    org: { name: "Anthropic", domain: "anthropic.com" },
+    details:
+      "Passed Anthropic's proctored exam on building production applications and agents: the Claude API, MCP servers, context engineering and evals.",
   },
 ];

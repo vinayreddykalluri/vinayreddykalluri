@@ -7,7 +7,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "Vinay Reddy Kalluri - Personal Website",
     short_name: "VRK",
     description:
-      "Senior Java Backend Engineer portfolio focused on scalable microservices and distributed systems.",
+      "Lead backend engineer portfolio focused on scalable microservices and distributed systems.",
     start_url: "/",
     display: "standalone",
     background_color: "#ffffff",

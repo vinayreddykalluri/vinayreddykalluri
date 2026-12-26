@@ -87,9 +87,14 @@ export const skillGroups: SkillGroup[] = [
     ],
   },
   {
-    label: "AI-assisted engineering",
-    summary: "Used deliberately, and reviewed like any other contribution.",
+    label: "AI engineering",
+    summary: "LLM products built end to end, and AI tools used deliberately.",
     items: [
+      { name: "RAG" },
+      { name: "pgvector" },
+      { name: "Spring AI", icon: "springboot" },
+      { name: "OpenAI API", domain: "openai.com" },
+      { name: "FastAPI", domain: "fastapi.tiangolo.com" },
       { name: "GitHub Copilot", icon: "githubcopilot", domain: "github.com" },
       { name: "OpenAI Codex", domain: "openai.com" },
       { name: "Claude", icon: "anthropic", domain: "anthropic.com" },

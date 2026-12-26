@@ -2,7 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { MetricText } from "@/components/metric-text";
+import { CredentialCards } from "@/components/credential-cards";
 import { PageHeader } from "@/components/page-header";
+import { certifications, honors } from "@/data/credentials";
 import { siteConfig } from "@/data/profile";
 import { pageMetadata } from "@/lib/seo";
 
@@ -100,39 +102,51 @@ export default function AboutPage() {
         </div>
       </div></section>
 
+      <section id="certifications" className="credential-ground section overflow-hidden"><div className="shell">
+        <h2 className="title-section" data-lines>Certifications</h2>
+        <div className="mt-10"><CredentialCards items={certifications} /></div>
+        <p className="mt-8 max-w-[60ch] text-lg">
+          Before those, a short course in network management at IIT Kharagpur (June 2015).
+        </p>
+      </div></section>
+
       <section id="recognition" className="section"><div className="shell">
         <h2 className="title-section" data-lines>Recognition</h2>
-        <div className="mt-8 grid gap-x-16 gap-y-10 lg:grid-cols-2">
-          <div>
-            <h3 className="title-item">Honors</h3>
-            <ul className="mt-3">
-              {credentials.honors.map((honor) => (
-                <li key={honor} className="border-t border-line py-4">{honor}</li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <h3 className="title-item">Impact at work</h3>
-            <ul className="mt-3">
-              {siteConfig.achievements.map((achievement) => (
-                <li key={achievement} className="border-t border-line py-4">
-                  <MetricText>{achievement}</MetricText>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-        <dl className="mt-8 grid gap-x-8 gap-y-6 border-t border-line pt-8 md:grid-cols-[2fr_1fr_1fr]">
+        <ul className="mt-10 border-b border-line" data-stagger>
+          {honors.map((honor) => (
+            <li key={honor.title} className="row" data-rise>
+              <div className="grid gap-x-8 gap-y-2 py-7 md:grid-cols-[7rem_1.2fr_1fr] md:items-baseline">
+                <span className="text-xl font-semibold tabular-nums text-accent">{honor.year}</span>
+                <div>
+                  <h3 className="title-role">
+                    {honor.href ? (
+                      <a href={honor.href} target="_blank" rel="noreferrer" className="row-link">
+                        {honor.title} <span aria-hidden="true">&#8599;</span>
+                      </a>
+                    ) : honor.title}
+                  </h3>
+                  <p className="mt-1 font-semibold">{honor.from}</p>
+                </div>
+                <p className="text-muted">{honor.detail}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <h3 className="title-item mt-14">Impact at work</h3>
+        <ul className="mt-3 md:columns-2 md:gap-x-12">
+          {siteConfig.achievements.map((achievement) => (
+            <li key={achievement} className="break-inside-avoid border-t border-line py-4">
+              <MetricText>{achievement}</MetricText>
+            </li>
+          ))}
+        </ul>
+        <dl className="mt-8 grid gap-x-8 gap-y-6 border-t border-line pt-8 md:grid-cols-[2fr_1fr]">
           <div>
             <dt className="small text-muted">Publication</dt>
             <dd className="mt-1 font-semibold">{credentials.publication.title}</dd>
             <dd className="small mt-1 text-muted">
               {credentials.publication.venue}, {credentials.publication.date}
             </dd>
-          </div>
-          <div>
-            <dt className="small text-muted">Certifications</dt>
-            <dd className="mt-1 font-semibold">{credentials.certifications}</dd>
           </div>
           <div>
             <dt className="small text-muted">Languages</dt>
