@@ -51,9 +51,9 @@ export default function AppsPage() {
       />
       <div className="shell pb-12">
         {apps.map((app) => (
-          <article key={app.name} className="grid gap-x-12 gap-y-8 border-t border-line py-12 md:grid-cols-[1.5fr_1fr] md:py-16">
+          <article key={app.name} data-rise className="grid gap-x-12 gap-y-8 border-t border-line py-12 md:grid-cols-[1.5fr_1fr] md:py-16">
             <div>
-              <h2 className="title-section">{app.name}</h2>
+              <h2 className="title-section" data-lines>{app.name}</h2>
               <p className="mt-3 text-lg font-medium">{app.tagline}</p>
               <p className="measure mt-4 text-muted">{app.description}</p>
               <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">

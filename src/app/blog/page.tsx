@@ -45,7 +45,7 @@ export default async function BlogPage() {
               <div className="grid gap-x-8 gap-y-2 py-8 md:grid-cols-[10rem_1fr]">
                 <p className="small pt-1 text-muted">{formatDate(post.date)}</p>
                 <div>
-                  <h2 className="title-section">
+                  <h2 className="title-section" data-rise>
                     <Link href={`/blog/${post.slug}`} className="row-link">{post.title}</Link>
                   </h2>
                   <p className="measure mt-3 text-lg text-muted">{post.description}</p>

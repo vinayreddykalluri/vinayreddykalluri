@@ -17,7 +17,7 @@ const W = 1200;
 const H = 630;
 
 // Palette lifted from the cobalt field in globals.css.
-const FIELD = "#1b3bd1";
+const FIELD = "#2039f0";
 const DIM = "#d3dbff";
 const SIGNAL = "#ffd43b";
 const FONT = "Helvetica, Arial, sans-serif";

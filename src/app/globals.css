@@ -3,13 +3,11 @@
 /*
   Design system: "Throughput"
 
-  White ground, one cobalt field, one yellow signal. Cobalt carries the hero
-  and the closing contact band on every page; yellow appears only where
-  something needs attention (retries in the simulation, focus on cobalt).
-  Everything between them is type and hairlines, so evidence is what stands out.
-
-  Every page shares one container (.shell) with the header and footer, so left
-  edges line up from the logo to the last line.
+  Cobalt, ink, white and one yellow signal, in full-bleed fields. The type is a
+  single family with a width axis, and that axis is part of the motion: display
+  letters stretch. Scroll drives the story; html.motion (set before first paint
+  when motion is welcome) gates every start state, so without it the page is
+  complete and still.
 */
 
 :root {
@@ -21,14 +19,14 @@
   --faint: #666c84;
   --border: #d8dce8;
 
-  --accent: #1b3bd1;
-  --accent-strong: #142d9f;
+  --accent: #2039f0;
+  --accent-strong: #1526b0;
   --accent-soft: #e6ebff;
   --accent-ink: #ffffff;
 
   /* the cobalt field: constant in role, slightly deeper at night */
-  --field: #1b3bd1;
-  --field-deep: #142d9f;
+  --field: #2039f0;
+  --field-deep: #1526b0;
   --field-ink: #ffffff;
   --field-dim: #d3dbff;
   --field-line: rgba(255, 255, 255, 0.28);
@@ -49,8 +47,8 @@
   --accent-soft: #232b4d;
   --accent-ink: #11131a;
 
-  --field: #1a35b4;
-  --field-deep: #13278a;
+  --field: #1a2fd0;
+  --field-deep: #13228f;
 }
 
 @theme inline {
@@ -68,8 +66,7 @@
 /* Layered so that Tailwind utilities on an element always win. */
 @layer base {
   html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 5.5rem;
+    scroll-padding-top: 5rem;
   }
 
   body {
@@ -94,9 +91,10 @@
   ::selection { background: var(--accent); color: var(--accent-ink); }
 
   h1, h2, h3 {
-    font-weight: 650;
-    letter-spacing: -0.02em;
-    line-height: 1.12;
+    font-weight: 750;
+    font-stretch: 108%;
+    letter-spacing: -0.025em;
+    line-height: 1.08;
     text-wrap: balance;
   }
 }
@@ -106,13 +104,12 @@
 
   .shell {
     width: 100%;
-    max-width: 78rem;
+    max-width: 96rem;
     margin-inline: auto;
     padding-inline: clamp(1.25rem, 4vw, 2.5rem);
   }
 
-  .section { padding-block: clamp(3.5rem, 7vw, 6rem); }
-  .section + .section { border-top: 1px solid var(--border); }
+  .section { padding-block: clamp(4.5rem, 9vw, 9rem); }
 
   .measure { max-width: 64ch; }
 
@@ -121,27 +118,40 @@
 
   /* ---------- type ---------- */
 
-  .title-hero {
-    font-size: clamp(2.5rem, 5.4vw, 4.25rem);
-    line-height: 1.02;
-    letter-spacing: -0.035em;
+  .display-name {
+    font-size: clamp(3.1rem, 14.2vw, 15rem);
+    font-weight: 850;
+    font-stretch: 100%;
+    line-height: 0.86;
+    letter-spacing: -0.045em;
   }
 
   .title-page {
-    font-size: clamp(2.25rem, 4.6vw, 3.5rem);
-    line-height: 1.05;
-    letter-spacing: -0.03em;
+    font-size: clamp(3rem, 9vw, 8.5rem);
+    font-weight: 850;
+    line-height: 0.92;
+    letter-spacing: -0.045em;
   }
 
-  .title-section { font-size: clamp(1.75rem, 3vw, 2.375rem); }
-  .title-item { font-size: clamp(1.25rem, 1.8vw, 1.5rem); }
-
-  .figure {
-    font-size: clamp(2.25rem, 4.4vw, 3.5rem);
-    font-weight: 650;
-    line-height: 1;
+  .title-story {
+    max-width: 12ch;
+    font-size: clamp(2.25rem, 5.2vw, 5rem);
+    font-weight: 850;
+    line-height: 0.96;
     letter-spacing: -0.04em;
   }
+
+  .title-panel {
+    font-size: clamp(2.5rem, 5.6vw, 5.5rem);
+    font-weight: 850;
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+  }
+
+  .title-role { font-size: clamp(1.625rem, 3vw, 2.75rem); line-height: 1.02; }
+
+  .title-section { font-size: clamp(2rem, 4.4vw, 4rem); font-weight: 850; line-height: 1; letter-spacing: -0.035em; }
+  .title-item { font-size: clamp(1.25rem, 1.8vw, 1.5rem); }
 
   .small { font-size: 0.9375rem; line-height: 1.5; }
 
@@ -155,7 +165,7 @@
     min-height: 2.875rem;
     padding: 0.5rem 1.25rem;
     border: 1.5px solid var(--border);
-    border-radius: 0.5rem;
+    border-radius: 999px;
     font-size: 1rem;
     font-weight: 600;
     line-height: 1.2;
@@ -174,8 +184,190 @@
 
   .field .btn { border-color: var(--field-line); color: var(--field-ink); }
   .field .btn:hover { border-color: var(--field-ink); background: var(--field-deep); }
-  .field .btn-primary { background: #fff; border-color: #fff; color: #142d9f; }
-  .field .btn-primary:hover { background: var(--field-dim); border-color: var(--field-dim); color: #142d9f; }
+  .field .btn-primary { background: #fff; border-color: #fff; color: #1526b0; }
+  .field .btn-primary:hover { background: var(--field-dim); border-color: var(--field-dim); color: #1526b0; }
+
+  .btn-large { min-height: 3.75rem; padding-inline: 2rem; font-size: 1.125rem; }
+
+  .icon-button {
+    display: inline-flex;
+    width: 2.75rem;
+    height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .icon-button:hover { background: color-mix(in oklab, currentColor 14%, transparent); }
+
+  /* ---------- fixed-colour grounds: the same in both themes ---------- */
+
+  .signal { background: #ffd43b; color: #0e1222; }
+  .signal .btn { border-color: rgba(14, 18, 34, 0.45); color: #0e1222; }
+  .signal .btn:hover { border-color: #0e1222; background: rgba(14, 18, 34, 0.08); }
+  .signal .btn-primary, .signal .btn-primary:hover { background: #0e1222; border-color: #0e1222; color: #fff; }
+  .signal :focus-visible, .panel-signal :focus-visible { outline-color: #0e1222; }
+
+  .ink {
+    --muted: #b0b5c6; --faint: #9298ac; --border: #2b3046; --surface: #181d30;
+    --foreground: #fff; --background: #0e1222; --accent: #ffd43b; --accent-ink: #0e1222; --accent-strong: #ffe27a;
+    background: #0e1222; color: #fff;
+  }
+
+  .panel-ink { background: #0e1222; color: #fff; --foreground: #ffd43b; }
+  .panel-signal { background: #ffd43b; color: #0e1222; --foreground: #0e1222; }
+  .panel-violet { background: #d9deff; color: #0e1222; --foreground: #0e1222; }
+  .btn-panel { background: currentColor; border-color: currentColor; }
+  .panel-ink .btn-panel, .panel-ink .btn-panel:hover { background: #fff; color: #0e1222; border-color: #fff; }
+  .panel-signal .btn-panel, .panel-violet .btn-panel,
+  .panel-signal .btn-panel:hover, .panel-violet .btn-panel:hover { background: #0e1222; color: #fff; border-color: #0e1222; }
+  .btn-panel-ghost, .btn-panel-ghost:hover { border-color: currentColor; color: inherit; }
+  .panel-ink :focus-visible { outline-color: #ffd43b; }
+
+  /* ---------- header: takes the colour of the field it floats over ---------- */
+
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    height: 4.5rem;
+    background: var(--background);
+    transition: transform 450ms cubic-bezier(0.22, 1, 0.36, 1), background-color 200ms ease;
+  }
+  .site-header[data-over] { background: transparent; color: #fff; }
+  .site-header[data-over] .btn { border-color: rgba(255, 255, 255, 0.5); background: transparent; color: #fff; }
+  .site-header[data-over] .btn-primary { border-color: #fff; background: #fff; color: #1526b0; }
+  .site-header[data-hidden]:not(:focus-within) { transform: translateY(-100%); }
+  main > header.field { margin-top: -4.5rem; }
+  .nav-link { position: relative; padding: 0.5rem 0.9rem; font-weight: 600; }
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    inset: auto 0.9rem 0.25rem;
+    height: 2px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 350ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .nav-link:hover::after, .nav-link[aria-current]::after { transform: scaleX(1); transform-origin: left; }
+
+  /* ---------- opening story ---------- */
+
+  .story { position: relative; margin-top: -4.5rem; }
+  .story-stage { position: relative; overflow: hidden; }
+  .story-hero {
+    position: relative;
+    display: flex;
+    min-height: 100svh;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding-block: 6rem 2.5rem;
+  }
+  .story-chapter { position: relative; padding-block: 3rem; }
+  .story-figure {
+    margin-block: 1.5rem 0.75rem;
+    font-size: clamp(5rem, 15vw, 15rem);
+    font-weight: 850;
+    font-stretch: 112%;
+    line-height: 0.82;
+    letter-spacing: -0.06em;
+  }
+  .story-progress { display: none; }
+
+  .motion .story { height: 620svh; }
+  .motion .story-stage { position: sticky; top: 0; height: 100svh; }
+  .motion .story-hero { height: 100%; }
+  .motion .story-chapter {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    visibility: hidden;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding-block: 6rem 3.5rem;
+    pointer-events: none;
+  }
+  .motion .story-progress {
+    position: absolute;
+    inset: auto 0 0;
+    display: block;
+    height: 6px;
+    background: var(--signal);
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+
+  /* Room for descenders inside the reveal mask, without changing line spacing. */
+  .line-mask { padding-bottom: 0.16em; margin-bottom: -0.16em; }
+
+  /* ---------- project panels ---------- */
+
+  .work-card { display: flex; align-items: center; overflow: hidden; }
+  @media (min-width: 1024px) and (min-height: 640px) {
+    .work-card { min-height: 100svh; }
+    .motion .work-panel { position: sticky; top: 0; }
+  }
+
+  .motion .travel { animation: travel 3.2s linear infinite; }
+  .travel { offset-distance: 40%; offset-rotate: 0deg; }
+  .deal { transform: rotate(var(--tilt)); }
+  .motion .deal { animation: deal 8s cubic-bezier(0.65, 0, 0.2, 1) infinite; }
+
+  .merge-label { font-size: 42px; font-weight: 650; }
+  @media (min-width: 768px) { .merge-label { font-size: 26px; } }
+
+  /* ---------- roles ---------- */
+
+  .odometer {
+    display: flex;
+    font-size: clamp(8rem, 17vw, 17rem);
+    font-weight: 850;
+    font-stretch: 88%;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+  .odometer-slot { height: 1em; overflow: hidden; }
+  .odometer-reel { display: flex; flex-direction: column; transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1); }
+  .odometer-reel > span { height: 1em; }
+  .role-item { padding-block: clamp(2rem, 5vw, 4.5rem); }
+  .role-item .title-role { transition: color 300ms ease, translate 500ms cubic-bezier(0.22, 1, 0.36, 1); }
+  @media (min-width: 1024px) {
+    .role-item[data-active] .title-role { color: var(--accent); translate: 0.5rem 0; }
+  }
+
+  /* ---------- stack ---------- */
+
+  .stack-row {
+    display: flex;
+    width: max-content;
+    gap: 0.55em;
+    padding-right: 0.55em;
+    font-size: clamp(3rem, 8.5vw, 8.5rem);
+    font-weight: 850;
+    line-height: 1.12;
+    letter-spacing: -0.04em;
+    white-space: nowrap;
+  }
+  .stack-row-outline { color: var(--accent); font-stretch: 78%; }
+
+  /* ---------- entrances above the fold ---------- */
+
+  .motion .enter { animation: enter 900ms 350ms cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+  .motion .enter-late { animation-delay: 750ms; }
+  .motion .enter-up { animation: enter-up 1100ms 120ms cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+  .page-wipe { display: none; }
+  .motion .page-wipe {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    display: block;
+    background: var(--signal);
+    pointer-events: none;
+    animation: wipe 750ms cubic-bezier(0.76, 0, 0.24, 1) forwards;
+  }
 
   .link {
     color: var(--accent);
@@ -200,7 +392,7 @@
     min-height: 2.75rem;
     padding: 0.375rem 1rem;
     border: 1.5px solid var(--border);
-    border-radius: 0.5rem;
+    border-radius: 999px;
     font-size: 0.9375rem;
     font-weight: 600;
     cursor: pointer;
@@ -218,6 +410,21 @@
   [data-theme="dark"] .icon-sun { display: block; }
   [data-theme="dark"] .icon-moon { display: none; }
 }
+
+@keyframes travel { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+@keyframes deal {
+  0%, 18% { transform: rotate(var(--tilt)); z-index: 4; }
+  25% { transform: translate(72%, -8%) rotate(16deg); z-index: 4; }
+  26% { z-index: 1; }
+  34%, 50% { transform: rotate(calc(var(--tilt) * -1)) scale(0.94); z-index: 1; }
+  51%, 75% { z-index: 2; }
+  76%, 100% { transform: rotate(var(--tilt)); z-index: 3; }
+}
+@keyframes enter { from { transform: translateY(48px); } }
+@keyframes enter-up { from { transform: translateY(105%); } }
+@keyframes wipe { to { transform: translateY(-101%); visibility: hidden; } }
+
+[data-paused] .travel, [data-paused] .deal { animation-play-state: paused; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

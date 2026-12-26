@@ -1,8 +1,11 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { GithubStats } from "@/components/github-stats";
-import { MetricText } from "@/components/metric-text";
-import { Pipeline } from "@/components/pipeline";
+import { HomeStory } from "@/components/home-story";
+import { MergeGraph } from "@/components/merge-graph";
+import { RoleReel } from "@/components/role-reel";
+import { StackBand } from "@/components/stack-band";
+import { WorkStack } from "@/components/work-stack";
 import { contributions } from "@/data/contributions";
 import { allPositions } from "@/data/experience";
 import { siteConfig } from "@/data/profile";
@@ -22,31 +25,42 @@ export const metadata: Metadata = pageMetadata({
 });
 
 /**
- * Headline outcomes, each linked to the role it happened in. Every figure is
- * stated in that role's highlights in src/data/experience.ts.
+ * The opening story. Every figure is stated in the named role's highlights in
+ * src/data/experience.ts.
  */
-const OUTCOMES = [
-  { figure: "\u221275%", label: "migration load time", note: "Parallel processing, SQL tuning and batch orchestration", company: "UST" },
-  { figure: "99.9%+", label: "data consistency", note: "Idempotency, sequencing and dead-letter handling", company: "UST" },
-  { figure: "\u221240%", label: "manual processing", note: "Automated sales incentive compensation", company: "UST" },
-  { figure: "+20%", label: "API performance", note: "Async execution, Redis caching and JVM tuning", company: "UST" },
-  { figure: "20+", label: "services migrated", note: "Standardized onto Spring Boot on AWS", company: "Hays" },
-  { figure: "1M+", label: "events per day", note: "Event-driven services for Anthem", company: "Cognizant" },
-] as const;
+const CHAPTERS = [
+  { title: "Scale gets messy.", figure: "1M+", detail: "events a day through event-driven healthcare services.", place: "Cognizant, for Anthem" },
+  { title: "Give every record a lane.", figure: "20+", detail: "services migrated onto one Spring Boot standard on AWS.", place: "Hays, for Anthem" },
+  { title: "Expect failure. Recover from it.", figure: "99.9%+", detail: "data consistency, held by idempotency, retries and dead-letter handling.", place: "UST, for Elevance Health" },
+  { title: "Then make it fast.", figure: "\u221275%", detail: "migration load time, through parallel processing and SQL tuning.", place: "UST, for Elevance Health" },
+];
 
-function SectionHead({ title, href, more }: { title: string; href?: string; more?: string }) {
-  return (
-    <div className="mb-8 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2 md:mb-10">
-      <h2 className="title-section">{title}</h2>
-      {href ? <Link href={href} className="link">{more}</Link> : null}
-    </div>
-  );
-}
+const STACK = [
+  [
+    { name: "Java", icon: "openjdk" },
+    { name: "Spring Boot", icon: "springboot" },
+    { name: "Apache Kafka", icon: "apachekafka" },
+    { name: "AWS" },
+  ],
+  [
+    { name: "PostgreSQL", icon: "postgresql" },
+    { name: "Redis", icon: "redis" },
+    { name: "MySQL", icon: "mysql" },
+    { name: "Microservices" },
+  ],
+];
 
 export default async function HomePage() {
   const posts = await getAllPosts();
-  const current = allPositions[0];
   const { contact, workAuthorization } = siteConfig;
+  const roles = allPositions.map((position) => ({
+    role: position.role,
+    company: position.company.company,
+    period: position.period,
+    summary: position.summary ?? "",
+    href: `/career#${slugify(position.company.company)}`,
+    year: position.period.match(/\d{4}/)?.[0] ?? "",
+  }));
 
   return (
     <>
@@ -55,164 +69,84 @@ export default async function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(getPersonAndWebsiteJsonLd()) }}
       />
 
-      <section className="field">
-        <div className="shell grid items-center gap-x-14 gap-y-12 py-12 md:py-16 lg:grid-cols-[1fr_1.05fr] lg:py-20">
-          <div>
-            <h1 className="title-hero">
-              Backend systems that stay stable when scale gets messy.
-            </h1>
-            <p className="dim mt-6 max-w-[52ch] text-lg">{siteConfig.summary}</p>
-            <div className="mt-8 flex flex-wrap gap-2">
-              <Link href="/projects" className="btn btn-primary">See my work</Link>
-              <a href={`mailto:${contact.email}`} className="btn">Email me</a>
-              <a href={contact.linkedin} target="_blank" rel="noreferrer" className="btn">
-                LinkedIn
-              </a>
+      <HomeStory chapters={CHAPTERS}>
+        <div className="mt-6 grid items-end gap-x-12 gap-y-7 lg:grid-cols-[1.2fr_1fr]">
+          <p className="max-w-[34ch] text-xl font-semibold leading-snug md:text-[1.75rem] md:leading-tight">
+            {siteConfig.role} building backend systems that stay stable when scale gets messy.
+          </p>
+          <div className="lg:justify-self-end">
+            <div className="flex flex-wrap gap-2">
+              <a href="#work" className="btn btn-primary btn-large">See my work</a>
+              <a href={`mailto:${contact.email}`} className="btn btn-large">Email me</a>
             </div>
-            <dl className="mt-9 grid gap-x-6 gap-y-3 border-t border-[color:var(--field-line)] pt-5 text-[0.9375rem] sm:grid-cols-3">
-              {[
-                ["Now", `${siteConfig.role}, ${current.company.company}`],
-                ["Open to", workAuthorization.availability],
-                ["Work status", workAuthorization.visa],
-              ].map(([label, value]) => (
-                <div key={label} className="max-sm:grid max-sm:grid-cols-[6rem_1fr]">
-                  <dt className="dim">{label}</dt>
-                  <dd className="font-semibold">{value}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-          <div className="min-w-0">
-            <Pipeline />
+            <p className="dim mt-4">
+              {workAuthorization.availability}. {workAuthorization.visa}.
+            </p>
           </div>
         </div>
+      </HomeStory>
+
+      <section id="work" className="-scroll-mt-20" aria-labelledby="work-title">
+        <h2 id="work-title" className="sr-only">Selected work</h2>
+        <WorkStack projects={projects.slice(0, 3)} />
       </section>
 
-      <section className="section">
-        <div className="shell">
-          <SectionHead title="What changed after it shipped" />
-          <ul className="grid grid-cols-2 gap-x-6 gap-y-10 md:gap-x-10 lg:grid-cols-3 lg:gap-y-14">
-            {OUTCOMES.map((item) => (
-              <li key={item.label}>
-                <p className="figure text-accent">{item.figure}</p>
-                <p className="mt-2 text-lg font-semibold leading-snug">{item.label}</p>
-                <p className="small mt-1 text-muted">{item.note}</p>
-                <Link
-                  href={`/career#${slugify(item.company)}`}
-                  className="small inline-flex min-h-8 items-center text-muted underline decoration-line underline-offset-4 hover:text-accent"
-                >
-                  At {item.company}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
+      <section aria-label="Core stack" className="relative bg-background">
+        <StackBand rows={STACK} />
       </section>
 
-      <section className="section">
-        <div className="shell">
-          <SectionHead title="Selected work" href="/projects" more="All work" />
-          <ul className="border-b border-line">
-            {projects.slice(0, 3).map((project) => (
-              <li key={project.name} className="row">
-                <div className="grid gap-x-10 gap-y-3 py-7 md:grid-cols-[1fr_1.5fr] md:py-9">
-                  <div>
-                    <h3 className="title-item">
-                      <Link href={`/projects#${slugify(project.name)}`} className="row-link">
-                        {project.name}
-                      </Link>
-                    </h3>
-                    <p className="small mt-1.5 text-muted">{project.period}</p>
-                  </div>
-                  <div>
-                    <p className="text-muted"><MetricText>{project.impact}</MetricText></p>
-                    <p className="small mt-3 text-faint">{project.stack.join(", ")}</p>
-                  </div>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
+      <section className="shell pb-[clamp(4.5rem,9vw,9rem)]">
+        <h2 className="title-section mb-10 md:mb-16" data-lines>Seven roles, one direction</h2>
+        <RoleReel roles={roles} />
+        <Link href="/career" className="btn btn-primary btn-large mt-8">Full career</Link>
       </section>
 
-      <section className="section">
+      <section id="open-source" className="ink section overflow-hidden">
         <div className="shell">
-          <SectionHead title="Experience" href="/career" more="Full career" />
-          <ol className="border-b border-line">
-            {allPositions.map((position) => (
-              <li key={`${position.company.company}-${position.role}`} className="row">
-                <div className="grid gap-x-10 gap-y-0.5 py-4 sm:grid-cols-[1.5fr_1fr_auto] sm:items-baseline">
-                  <Link
-                    href={`/career#${slugify(position.company.company)}`}
-                    className="row-link text-lg font-semibold leading-snug"
-                  >
-                    {position.role}
-                  </Link>
-                  <span className="text-muted">{position.company.company}</span>
-                  <span className="small tabular-nums text-muted sm:w-44 sm:text-right">
-                    {position.period}
-                  </span>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      <section id="open-source" className="section">
-        <div className="shell">
-          <SectionHead title="Open source" />
           {contributions.map((item) => (
-            <article
-              key={item.sha}
-              className="mb-12 grid gap-x-12 gap-y-6 rounded-xl bg-surface p-6 md:grid-cols-[1.5fr_1fr] md:p-10"
-            >
-              <div>
-                <p className="small text-muted">
-                  Merged into{" "}
-                  <a href={item.repoUrl} target="_blank" rel="noreferrer" className="link">
-                    {item.repo}
-                  </a>{" "}
-                  on {formatDate(item.landedAt)}
-                </p>
-                <h3 className="title-section mt-3">{item.title}</h3>
-                <p className="mt-4 text-muted">{item.summary}</p>
+            <article key={item.sha}>
+              <h2 className="title-panel max-w-[14ch]" data-lines>My code ships inside Spring AI</h2>
+              <div className="my-12 md:my-14">
+                <MergeGraph sha={item.sha} branches={item.branches} />
               </div>
-              <div className="md:self-end">
-                <dl className="small grid grid-cols-[auto_1fr] gap-x-5 gap-y-1.5">
-                  {[
-                    ["Branches", item.branches.join(", ")],
-                    ["Change", `${item.filesChanged} files, +${item.additions} \u2212${item.deletions}`],
-                    ["Committed by", `${item.maintainer}, maintainer`],
-                  ].map(([label, value]) => (
-                    <div key={label} className="contents">
-                      <dt className="text-muted">{label}</dt>
-                      <dd className="font-semibold">{value}</dd>
-                    </div>
-                  ))}
-                </dl>
-                <a href={item.commitUrl} target="_blank" rel="noreferrer" className="btn mt-5">
-                  View commit <span className="font-mono text-sm">{item.sha}</span>
-                </a>
+              <div className="grid gap-x-16 gap-y-8 lg:grid-cols-[1.3fr_1fr]">
+                <div>
+                  <h3 className="title-item">{item.title}</h3>
+                  <p className="measure mt-3 text-lg text-muted">{item.summary}</p>
+                </div>
+                <div>
+                  <p>
+                    {item.filesChanged} files, +{item.additions} &minus;{item.deletions}. Landed{" "}
+                    {formatDate(item.landedAt)} by {item.maintainer}, a Spring AI maintainer.
+                  </p>
+                  <a href={item.commitUrl} target="_blank" rel="noreferrer" className="btn btn-primary mt-5">
+                    View the commit <span aria-hidden="true">&#8599;</span>
+                  </a>
+                </div>
               </div>
             </article>
           ))}
-          <GithubStats />
+          <div className="mt-20 md:mt-28"><GithubStats /></div>
         </div>
       </section>
 
       <section className="section">
         <div className="shell">
-          <SectionHead title="Writing" href="/blog" more="All writing" />
-          <ul className="border-b border-line">
+          <div className="mb-10 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3">
+            <h2 className="title-section" data-lines>Writing</h2>
+            <Link href="/blog" className="link">All writing</Link>
+          </div>
+          <ul className="border-b border-line" data-stagger>
             {posts.slice(0, 3).map((post) => (
-              <li key={post.slug} className="row">
-                <div className="grid gap-x-10 gap-y-2 py-6 md:grid-cols-[1fr_1fr_auto]">
-                  <h3 className="title-item">
+              <li key={post.slug} className="row" data-rise>
+                <div className="grid gap-x-10 gap-y-3 py-9 md:grid-cols-[1.4fr_1fr] md:py-12">
+                  <h3 className="title-role">
                     <Link href={`/blog/${post.slug}`} className="row-link">{post.title}</Link>
                   </h3>
-                  <p className="text-muted">{post.description}</p>
-                  <p className="small text-muted md:w-28 md:text-right">{formatDate(post.date)}</p>
+                  <div>
+                    <p className="text-lg text-muted">{post.description}</p>
+                    <p className="small mt-2 text-muted">{formatDate(post.date)}</p>
+                  </div>
                 </div>
               </li>
             ))}

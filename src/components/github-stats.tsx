@@ -149,7 +149,7 @@ export function GithubStats() {
         {figures.map((f) => (
           <div key={f.label} className="flex flex-col-reverse justify-end">
             <dt className="small text-muted">{f.label}</dt>
-            <dd className="text-3xl font-bold tracking-tight tabular-nums">{f.value}</dd>
+            <dd className="text-5xl font-extrabold tracking-tight md:text-7xl tabular-nums">{f.value}</dd>
           </div>
         ))}
       </dl>

@@ -53,7 +53,7 @@ export default function AboutPage() {
       </section>
 
       <section className="section"><div className="shell">
-        <h2 className="title-section">From India to Atlanta</h2>
+        <h2 className="title-section" data-lines>From India to Atlanta</h2>
         <ol className="mt-8 border-b border-line">
           {siteConfig.journey.map((step) => (
             <li key={step.year} className="grid gap-x-8 gap-y-1 border-t border-line py-6 md:grid-cols-[10rem_1fr]">
@@ -71,7 +71,7 @@ export default function AboutPage() {
       </div></section>
 
       <section id="education" className="section"><div className="shell">
-        <h2 className="title-section">Education</h2>
+        <h2 className="title-section" data-lines>Education</h2>
         <div className="mt-8 grid gap-x-12 gap-y-10 md:grid-cols-2">
           {siteConfig.education.map((item) => (
             <article key={item.degree} className="flex flex-wrap items-start gap-5">
@@ -100,7 +100,7 @@ export default function AboutPage() {
       </div></section>
 
       <section id="recognition" className="section"><div className="shell">
-        <h2 className="title-section">Recognition</h2>
+        <h2 className="title-section" data-lines>Recognition</h2>
         <div className="mt-8 grid gap-x-16 gap-y-10 lg:grid-cols-2">
           <div>
             <h3 className="title-item">Honors</h3>

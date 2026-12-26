@@ -25,13 +25,13 @@ export default function ProjectsPage() {
       <div className="shell pb-16">
         {projects.map((project) => (
           <article
-            key={project.name}
+            key={project.name} data-rise
             id={slugify(project.name)}
             className="border-t border-line py-12 md:py-16"
           >
             <div className="flex flex-wrap items-start justify-between gap-x-10 gap-y-4">
               <div>
-                <h2 className="title-section">{project.name}</h2>
+                <h2 className="title-section" data-lines>{project.name}</h2>
                 <p className="small mt-2 text-muted">
                   {project.type}, {project.period}
                 </p>

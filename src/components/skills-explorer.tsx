@@ -25,7 +25,7 @@ export function SkillsExplorer({ usage }: { usage: SkillUsage[] }) {
   return (
     <>
       <section className="shell pb-16">
-        <h2 className="title-section">Core stack</h2>
+        <h2 className="title-section" data-lines>Core stack</h2>
         <p className="measure mt-3 text-muted">
           Used in three or more roles. A filled cell means the technology was part of the work there.
         </p>
@@ -60,6 +60,7 @@ export function SkillsExplorer({ usage }: { usage: SkillUsage[] }) {
                   {companies.map((name) => (
                     <td key={name} className="max-md:order-last md:pr-1">
                       <span
+                        data-grow
                         className={`block h-2 rounded-sm md:h-7 ${used.has(name) ? "bg-accent" : "bg-surface"}`}
                       />
                       <span className="mt-1 block text-[0.8125rem] leading-tight text-muted md:hidden" aria-hidden="true">
@@ -80,7 +81,7 @@ export function SkillsExplorer({ usage }: { usage: SkillUsage[] }) {
 
       {shipped.length ? (
         <section className="border-t border-line"><div className="shell py-16">
-          <h2 className="title-section">Also shipped</h2>
+          <h2 className="title-section" data-lines>Also shipped</h2>
           <p className="measure mt-3 text-muted">Used in production, in one or two roles.</p>
           <ul className="mt-8 grid gap-x-10 border-b border-line sm:grid-cols-2 lg:grid-cols-3">
             {shipped.map((item) => (
@@ -105,7 +106,7 @@ export function SkillsExplorer({ usage }: { usage: SkillUsage[] }) {
 
       {toolbox.length ? (
         <section className="border-t border-line"><div className="shell py-16">
-          <h2 className="title-section">Familiar with</h2>
+          <h2 className="title-section" data-lines>Familiar with</h2>
           <p className="measure mt-3 text-muted">
             Used where it fits, but not part of a listed role.
           </p>

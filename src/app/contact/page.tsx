@@ -36,11 +36,11 @@ export default function ContactPage() {
         lede="Hiring for backend or platform leadership, or want to work together on distributed systems? Email is the fastest way to reach me."
       />
 
-      <section className="field">
+      <section className="signal -mt-14 md:-mt-20">
         <div className="shell flex flex-wrap items-center justify-between gap-x-10 gap-y-6 py-10 md:py-14">
           <a
             href={`mailto:${contact.email}`}
-            className="min-w-0 text-[clamp(1.125rem,4.6vw,2.5rem)] font-bold leading-tight tracking-tight underline decoration-[color:var(--field-line)] decoration-2 underline-offset-8 [overflow-wrap:anywhere] hover:decoration-current"
+            className="min-w-0 text-[clamp(1.125rem,4.6vw,2.5rem)] font-bold leading-tight tracking-tight underline decoration-black/35 decoration-2 underline-offset-8 [overflow-wrap:anywhere] hover:decoration-current"
           >
             {contact.email}
           </a>

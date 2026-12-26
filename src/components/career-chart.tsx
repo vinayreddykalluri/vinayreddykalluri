@@ -37,6 +37,7 @@ export function CareerChart({ experiences }: { experiences: ExperienceItem[] }) 
                 </div>
                 <div className="relative h-3 rounded-sm bg-surface md:h-7" aria-hidden="true">
                   <span
+                    data-grow
                     className="absolute inset-y-0 rounded-sm bg-accent"
                     style={{ left: `${pct(start)}%`, width: `${pct(end) - pct(start)}%` }}
                   />
