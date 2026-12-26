@@ -36,12 +36,12 @@ export const experiences: ExperienceItem[] = [
     positions: [
       {
         role: "Lead I - Software Engineering",
-        period: "Aug 2026 - Present",
+        period: "Sep 2026 - Present",
         current: true,
         summary:
           "Promoted to Lead I for demonstrating technical leadership across backend initiatives.",
         highlights: [
-          "Lead backend delivery for Elevance Health platforms, owning architecture decisions and the reliability of what ships.",
+          "Lead a team of four engineers on backend delivery for Elevance Health platforms, owning architecture decisions and the reliability of what ships.",
           "Set direction on event-driven design, failure recovery, and data consistency across the services the team runs.",
           "Mentor engineers on Java, Spring Boot, and Kafka practice, and review the designs that reach production.",
         ],
@@ -55,7 +55,7 @@ export const experiences: ExperienceItem[] = [
       },
       {
         role: "Developer III - Software Engineering",
-        period: "Jan 2024 - Aug 2026",
+        period: "Jan 2024 - Sep 2026",
         summary:
           "Built event-driven backend services for Elevance Health, and the recovery and migration work underneath them.",
         highlights: [
@@ -82,7 +82,7 @@ export const experiences: ExperienceItem[] = [
     domain: "hays.com",
     location: "Kansas City, MO",
     tenure: "Mar 2023 - Jan 2024",
-    employmentType: "Full-time · Client: Anthem",
+    employmentType: "Full-time · Client: Cognizant / Anthem",
     positions: [
       {
         role: "Software Engineering Consultant",
@@ -135,12 +135,12 @@ export const experiences: ExperienceItem[] = [
     domain: "carelon.com",
     formerly: "Legato Health Technologies",
     location: "Hyderabad, India",
-    tenure: "Dec 2019 - Dec 2021",
+    tenure: "Nov 2019 - Dec 2021",
     employmentType: "Full-time",
     positions: [
       {
         role: "Software Engineer",
-        period: "Dec 2019 - Dec 2021",
+        period: "Nov 2019 - Dec 2021",
         summary:
           "Delivered high-volume healthcare services and built the observability and error-handling foundation the platform ran on.",
         highlights: [

@@ -21,7 +21,7 @@ export const siteConfig = {
   headline:
     "Building high-throughput microservices and event platforms that scale with confidence.",
   summary:
-    "Senior Java backend engineer with 8+ years designing high-throughput microservices for healthcare enterprise platforms — event-driven architecture on Kafka, resilient API design with timeouts, retries and idempotency, and cloud-native delivery on AWS.",
+    "Lead backend engineer with 8+ years designing high-throughput microservices for healthcare enterprise platforms — event-driven architecture on Kafka, resilient API design with timeouts, retries and idempotency, and cloud-native delivery on AWS.",
   mission:
     "I focus on backend systems that improve reliability, decision speed, and service quality at scale. My long-term vision is to build nationally impactful software infrastructure and engineering practices aligned with the U.S. national interest.",
   metrics: [
@@ -45,11 +45,6 @@ export const siteConfig = {
       value: "AWS",
       detail: "Production workloads and CI/CD automation",
     },
-    {
-      label: "Recognition",
-      value: "7 Awards",
-      detail: "Impact awards for engineering outcomes",
-    },
   ],
   contact: {
     email: "vinayreddykalluri@gmail.com",
@@ -61,7 +56,8 @@ export const siteConfig = {
   aboutNarrative: [
     "I started my engineering journey in India, where I built my foundation in software engineering and earned recognition for both technical depth and leadership. During this phase, I worked on event-driven enterprise systems and learned how architecture decisions directly affect business outcomes.",
     "After moving to the United States for my M.S. in Computer Science at the University of Missouri-Kansas City, I deepened my focus on scalable backend platforms, distributed systems, and measurable product impact.",
-    "Today, I work as a Senior Java Backend Engineer in Atlanta, delivering low-latency microservices, fault-tolerant data pipelines, and cloud-native systems that operate reliably under production pressure.",
+    "Today, I am a Lead Software Engineer in Atlanta. I lead a team of four, delivering low-latency microservices, fault-tolerant data pipelines, and cloud-native systems that operate reliably under production pressure.",
+    "Outside the day job, I build and run LLM products end to end, and hold two Anthropic certifications for building with Claude.",
   ],
   journey: [
     {
@@ -84,7 +80,7 @@ export const siteConfig = {
     },
     {
       year: "2023-Present",
-      title: "Senior Backend Engineering in Atlanta",
+      title: "Leading Backend Engineering in Atlanta",
       description:
         "Own and evolve low-latency microservices, cloud-native data pipelines, and production systems designed for sustained reliability at scale.",
     },
@@ -99,7 +95,6 @@ export const siteConfig = {
     "Automated a backend workflow and reduced manual processing effort by 40%.",
     "Led a complete data migration with parallel processing and batch orchestration, cutting end-to-end load time by 75%.",
     "Improved API throughput by 20% through asynchronous execution, Redis caching, and JVM tuning.",
-    "Received 7 Impact Awards for backend scalability and reliability engineering.",
   ],
   credentials: {
     headline:
@@ -107,16 +102,9 @@ export const siteConfig = {
     publication: {
       title:
         "Real-Time Driver Fatigue or Drowsiness Detection System Using Face Image Stream",
-      venue: "International Journal of Civil Engineering and Technology",
+      venue: "International Journal of Civil Engineering and Technology, 8(11), pp. 793-802",
       date: "Nov 2017",
     },
-    honors: [
-      "Best Project Award 2016-2017, Cognizant — drowsiness detection system",
-      "Best Project Based Learning Award, VIT University — dietary management system",
-      "Gold Medal, graduated Rank #1 at VIT University",
-      "Hack-A-Roo Hackathon winner at UMKC — first prize among 30+ teams",
-    ],
-    certifications: 18,
     languages: ["English (professional)", "Telugu (native)"],
   },
 
@@ -129,8 +117,8 @@ export const siteConfig = {
       logoAlt: "University of Missouri-Kansas City logo",
       details: [
         "GPA: 3.9/4.0",
-        "Hack-A-Roo Hackathon Winner",
-        "Machine Learning Research Assistant",
+        "5th prize, Hack-A-Roo hackathon",
+        "Graduate Research Assistant",
       ],
     },
     {
@@ -139,7 +127,7 @@ export const siteConfig = {
       period: "Jun 2012 - May 2017",
       logo: "/education/vit-logo.png",
       logoAlt: "VIT University logo",
-      details: ["GPA: 9.24/10", "Gold Medalist", "President, Android Club"],
+      details: ["GPA: 9.24/10", "First rank, Gold Medal", "President, Android Club"],
     },
   ],
   workAuthorization: {

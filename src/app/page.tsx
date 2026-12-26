@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { CredentialCards } from "@/components/credential-cards";
 import { GithubStats } from "@/components/github-stats";
 import { HomeStory } from "@/components/home-story";
 import { Pipeline } from "@/components/pipeline";
@@ -8,6 +9,7 @@ import { RoleReel } from "@/components/role-reel";
 import { StackBand } from "@/components/stack-band";
 import { WorkStack } from "@/components/work-stack";
 import { contributions } from "@/data/contributions";
+import { certifications, honors } from "@/data/credentials";
 import { allPositions } from "@/data/experience";
 import { siteConfig } from "@/data/profile";
 import { projects } from "@/data/projects";
@@ -21,7 +23,7 @@ export const dynamic = "force-static";
 export const metadata: Metadata = pageMetadata({
   title: "Home",
   description:
-    "Senior Java Backend Engineer portfolio focused on high-throughput microservices, Kafka event systems, and AWS backend platforms.",
+    "Lead backend engineer portfolio focused on high-throughput microservices, Kafka event systems, and AWS backend platforms.",
   path: "/",
 });
 
@@ -35,6 +37,8 @@ const CHAPTERS = [
   { title: "Expect failure. Recover from it.", figure: "99.9%+", detail: "data consistency, held by idempotency, retries and dead-letter handling.", place: "UST, for Elevance Health" },
   { title: "Then make it fast.", figure: "\u221275%", detail: "migration load time, through parallel processing and SQL tuning.", place: "UST, for Elevance Health" },
 ];
+
+const SHELF = ["First rank, Gold Medal", "Hack-A-Roo, 5th prize", "Meritorious Award, twice", "Organizer, Android Amaze '15"];
 
 const STACK = [
   [
@@ -133,6 +137,13 @@ export default async function HomePage() {
                   <p className="measure mt-3 text-lg text-muted">{item.summary}</p>
                 </div>
                 <div>
+                  <blockquote className="mb-6">
+                    <p className="title-role font-extrabold text-accent">&ldquo;{item.thanks.quote}&rdquo;</p>
+                    <footer className="mt-2 text-muted">
+                      {item.maintainer}, on{" "}
+                      <a href={item.thanks.url} target="_blank" rel="noreferrer" className="link">the pull request</a>
+                    </footer>
+                  </blockquote>
                   <p>
                     {item.filesChanged} files, +{item.additions} &minus;{item.deletions}. Landed{" "}
                     {formatDate(item.landedAt)} by {item.maintainer}, a Spring AI maintainer.
@@ -145,6 +156,27 @@ export default async function HomePage() {
             </article>
           ))}
           <div className="mt-20 md:mt-28"><GithubStats /></div>
+        </div>
+      </section>
+
+      <section id="credentials" className="credential-ground section overflow-hidden" aria-labelledby="credentials-title">
+        <div className="shell">
+          <h2 id="credentials-title" className="title-panel max-w-[13ch]" data-lines>Twice certified by Anthropic</h2>
+          <p className="mt-6 mb-12 max-w-[46ch] text-lg md:mb-16 md:text-xl">
+            Two proctored exams on using Claude and building with it, passed in the same year I shipped
+            my own LLM products.
+          </p>
+          <CredentialCards items={certifications} />
+          <h3 className="title-section mt-20 md:mt-28" data-lines>And on the shelf</h3>
+          <ul className="mt-8 grid gap-x-12 md:grid-cols-2" data-stagger>
+            {SHELF.map((title) => honors.find((honor) => honor.title === title)!).map((honor) => (
+              <li key={honor.title} className="shelf-item" data-rise>
+                <p className="title-role font-extrabold">{honor.title}</p>
+                <p className="mt-2">{honor.from}, {honor.year}</p>
+              </li>
+            ))}
+          </ul>
+          <Link href="/about#recognition" className="btn btn-primary btn-large mt-10">All honors</Link>
         </div>
       </section>
 

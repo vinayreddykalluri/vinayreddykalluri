@@ -100,7 +100,7 @@ export const siteMetadata: Metadata = {
   },
   description: siteConfig.summary,
   keywords: [
-    "Senior Java Backend Engineer",
+    "Lead Software Engineer",
     "Java",
     "Spring Boot",
     "Kafka",

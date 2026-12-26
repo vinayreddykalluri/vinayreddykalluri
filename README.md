@@ -36,11 +36,11 @@ Eight years of designing high-throughput microservices, resilient API design wit
 
 | Period | Role | Company |
 | --- | --- | --- |
-| Aug 2026 – Present | **Lead I, Software Engineering** | UST — Atlanta, GA |
-| Jan 2024 – Aug 2026 | Developer III, Software Engineering | UST — Atlanta, GA |
-| Mar 2023 – Jan 2024 | Software Engineering Consultant | Hays *(client: Anthem)* — Kansas City, MO |
+| Sep 2026 – Present | **Lead I, Software Engineering** | UST — Atlanta, GA |
+| Jan 2024 – Sep 2026 | Developer III, Software Engineering | UST — Atlanta, GA |
+| Mar 2023 – Jan 2024 | Software Engineering Consultant | Hays *(client: Cognizant / Anthem)* — Kansas City, MO |
 | Feb 2022 – Jun 2022 | Graduate Research Assistant | University of Missouri–Kansas City |
-| Dec 2019 – Dec 2021 | Software Engineer | Carelon *(formerly Legato Health)* — Hyderabad |
+| Nov 2019 – Dec 2021 | Software Engineer | Carelon *(formerly Legato Health)* — Hyderabad |
 | Sep 2018 – Nov 2019 | Programmer Analyst | Cognizant — Hyderabad |
 | Sep 2017 – Aug 2018 | Programmer Analyst Trainee | Cognizant — Hyderabad |
 
@@ -82,13 +82,20 @@ Merged into `main` and the `2.0.x` maintenance branch on 29 Sep 2026, committed 
 
 | Project | Stack |
 | --- | --- |
+| **[Revisitly](https://revisitly.app)** — saves links, notes and screenshots, finds them by meaning, and answers from them with sources | Java 21, Spring Boot 3, pgvector, LLM |
 | **[Work Visa Insights](https://workvisainsights.com)** — turns USCIS, H-1B and PERM filings into employer sponsorship trends | Java, Spring Boot, PostgreSQL, ETL |
+| **[Spryngboard](https://spryngboard.ai)** — AI career coach and mentor tracker, in beta | Spring Boot, FastAPI, Next.js, PostgreSQL |
 | **[Play Together](https://play.google.com/store/apps/details?id=com.flutter_match.flames_match)** — relationship games app on Google Play | Flutter, Dart, Firebase |
 | **[Keep Motive](https://play.google.com/store/apps/details?id=com.keep_motive.keep_motive)** — one motivational quote a day, on Google Play | Flutter |
 
+## Certifications
+
+- **[Claude Certified Developer – Foundations](https://www.credly.com/badges/ee5b5142-81f5-49cb-88be-ce3060626b66)** — Anthropic · Dec 2026
+- **[Claude Certified Associate – Foundations](https://www.credly.com/badges/ca5cb793-4bf6-4849-87f2-2bf0ab6d3566)** — Anthropic · Sep 2026
+
 ## Education
 
-- **M.S. Computer Science** — University of Missouri–Kansas City · GPA 3.9/4.0 · Hack-A-Roo winner · ML research assistant
+- **M.S. Computer Science** — University of Missouri–Kansas City · GPA 3.9/4.0 · 5th prize, Hack-A-Roo · ML research assistant
 - **M.S. Software Engineering** — VIT University · GPA 9.24/10 · **Rank #1, Gold Medalist** · President, Android Student Club
 
 ---

@@ -8,7 +8,14 @@ import type { ProjectItem } from "@/data/projects";
 import { slugify } from "@/lib/format";
 import { gsap, motionAllowed } from "@/lib/motion";
 
-const GROUNDS = ["panel-ink", "panel-violet", "panel-signal"];
+/** Each illustration is drawn for one ground; neighbours never share one. */
+const GROUNDS: Record<string, string> = {
+  Revisitly: "panel-violet",
+  "Work Visa Insights": "panel-ink",
+  Spryngboard: "panel-signal",
+  "Play Together": "panel-violet",
+  "Keep Motive": "panel-signal",
+};
 
 /** Full-screen project panels; each slides over the last, which sinks back. */
 export function WorkStack({ projects }: { projects: ProjectItem[] }) {
@@ -33,9 +40,9 @@ export function WorkStack({ projects }: { projects: ProjectItem[] }) {
 
   return (
     <div ref={ref}>
-      {projects.map((project, i) => (
+      {projects.map((project) => (
         <div key={project.name} data-panel className="work-panel">
-          <article className={`work-card ${GROUNDS[i % GROUNDS.length]}`}>
+          <article className={`work-card ${GROUNDS[project.name] ?? "panel-ink"}`}>
             <div className="shell grid items-center gap-x-16 gap-y-10 py-16 lg:grid-cols-[1.15fr_1fr]">
               <div className="relative z-10 min-w-0">
                 <p className="font-semibold opacity-85">{project.period}</p>

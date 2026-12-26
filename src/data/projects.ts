@@ -12,6 +12,20 @@ export type ProjectItem = {
 
 export const projects: ProjectItem[] = [
   {
+    name: "Revisitly",
+    type: "Product",
+    period: "2026",
+    problem:
+      "Links, notes and screenshots pile up across devices, and by the time one matters nobody remembers where it was saved or what it was called.",
+    solution:
+      "Designed a Spring Boot 3 and Java 21 modular monolith, an API plus a worker, with pgvector retrieval and a Postgres-backed job queue. One database does the work of three, so there is no Kafka or Redis to run. Deployed on Railway and Cloudflare Workers.",
+    stack: ["Java 21", "Spring Boot 3", "PostgreSQL", "pgvector", "LLM", "Railway", "Cloudflare Workers"],
+    impact:
+      "A second brain for everything you save. An LLM organizes it, search works by meaning, and Ask answers from your own saves with the sources cited.",
+    href: "https://revisitly.app",
+    hrefLabel: "revisitly.app",
+  },
+  {
     name: "Work Visa Insights",
     type: "Platform",
     period: "2025 - Present",
@@ -24,6 +38,20 @@ export const projects: ProjectItem[] = [
       "Turns raw federal filing data into employer sponsorship trends and visa outcome insights, served through Spring Boot REST APIs with filtering, search, and pagination.",
     href: "https://workvisainsights.com",
     hrefLabel: "workvisainsights.com",
+  },
+  {
+    name: "Spryngboard",
+    type: "Product",
+    period: "2026",
+    problem:
+      "Good career advice arrives in a conversation and is gone by Monday: the follow-up is never sent and the next meeting starts from zero.",
+    solution:
+      "Built the backend: a Spring Boot API and a Python FastAPI coaching service behind a Next.js web app, on Postgres and Redis. The coach grounds its advice in each person's own mentors, meetings and action items.",
+    stack: ["Java", "Spring Boot", "Python", "FastAPI", "Next.js", "PostgreSQL", "Redis", "Railway"],
+    impact:
+      "An AI career coach and mentor tracker, in beta, that turns each career conversation into the next step.",
+    href: "https://spryngboard.ai",
+    hrefLabel: "spryngboard.ai",
   },
   {
     name: "Play Together",

@@ -1,3 +1,4 @@
+import { certifications, honors } from "@/data/credentials";
 import { siteConfig } from "@/data/profile";
 import { absoluteUrl, DEFAULT_OG_IMAGE_PATH } from "@/lib/seo";
 
@@ -12,6 +13,16 @@ export function getPersonAndWebsiteJsonLd() {
         jobTitle: siteConfig.role,
         url: absoluteUrl("/"),
         email: siteConfig.contact.email,
+        award: honors.map((honor) => `${honor.title}, ${honor.from} (${honor.year})`),
+        hasCredential: certifications.map((item) => ({
+          "@type": "EducationalOccupationalCredential",
+          name: `${item.name} - ${item.level}`,
+          credentialCategory: "certification",
+          url: item.verifyUrl,
+          validFrom: item.issued,
+          expires: item.expires,
+          recognizedBy: { "@type": "Organization", name: item.issuer },
+        })),
         address: {
           "@type": "PostalAddress",
           addressLocality: "Atlanta",
